@@ -1,0 +1,56 @@
+{
+  "name": "smaran",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smaran (स्मरण) — Study Companion Web App for Indian Students",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace=apps/api",
+    "db:size": "npm run db:size --workspace=apps/api",
+    "seed:syllabus": "npm run seed:syllabus --workspace=apps/api",
+    "admin:create": "npm run admin:create --workspace=apps/api",
+    "user:count": "npm run user:count --workspace=apps/api",
+    "user:disable": "npm run user:disable --workspace=apps/api",
+    "user:enable": "npm run user:enable --workspace=apps/api",
+    "ai:usage": "npm run ai:usage --workspace=apps/api",
+    "syllabus:to-verify": "npm run syllabus:to-verify --workspace=apps/api",
+    "syllabus:verify": "npm run syllabus:verify --workspace=apps/api",
+    "syllabus:reseed": "npm run syllabus:reseed --workspace=apps/api",
+    "backup": "npm run backup --workspace=apps/api",
+    "restore": "npm run restore --workspace=apps/api",
+    "syllabus:import": "node scripts/syllabus_import.mjs",
+    "dev:seed-due": "node scripts/dev_seed_due.mjs",
+    "dev:clear-due": "node scripts/dev_clear_due.mjs",
+    "test:phase2-guard": "node scripts/test_phase2_guard.mjs",
+    "jobs:run": "npm run jobs:run --workspace=apps/api",
+    "ai:check": "npm run ai:check --workspace=apps/api",
+    "test:all": "node scripts/run_all_tests.mjs",
+    "test:real": "node scripts/run_all_tests.mjs --real",
+    "check:dist": "node scripts/check_dist_syntax.mjs"
+  },
+  "keywords": [
+    "smaran",
+    "study-companion",
+    "jee",
+    "neet",
+    "cbse",
+    "revision",
+    "spaced-repetition"
+  ],
+  "author": "Smaran Team",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
