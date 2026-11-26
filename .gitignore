@@ -11,3 +11,10 @@ dist/
 
 # Logs
 *.log
+
+# Local storage (students' uploaded notes, never publish)
+apps/api/data/
+data/uploads/
+data/temp/
+data/storage/
+storage/
