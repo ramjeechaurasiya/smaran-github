@@ -24,3 +24,7 @@ storage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local mail tools
+mailpit.zip
+mailpit_bin/
