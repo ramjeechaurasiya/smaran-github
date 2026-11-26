@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Give every icon a fixed default size so a missing class can never make it fill the screen */
+  svg {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  svg:not([width]) {
+    width: 1.25rem;
+  }
+  svg:not([height]) {
+    height: 1.25rem;
+  }
+  .lucide {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+:root {
+  /* ==========================================================================
+     1. FIGMA VARIABLE COLLECTION: Smaran / Primitives
+     ========================================================================== */
+  --primitive-white: #FFFFFF;
+  --primitive-ink: #241B1D;
+  --primitive-near-black: #171214;
+  --primitive-pink-soft: #F2C7C7;
+  --primitive-pink-primary: #FFB7C5;
+  --primitive-pink-muted: #E39AAD;
+  --primitive-green-success: #D5F3D8;
+  --primitive-green-muted: #A8CDAA;
+  --primitive-surface-light: #FFF8FA;
+  --primitive-surface-dark: #2E2325;
+  --primitive-border-light: #EADEDE;
+  --primitive-border-dark: #4A383C;
+  --primitive-text-secondary-light: #6B5A5C;
+  --primitive-text-secondary-dark: #C9B7B9;
+  --primitive-off-white: #F4E9EA;
+  --primitive-error-light: #B42318;
+  --primitive-error-dark: #F29A93;
+  --primitive-warning-light: #8A4F0B;
+  --primitive-warning-dark: #E3A861;
+  --primitive-disabled-light: #D9CED0;
+  --primitive-disabled-dark: #5C4A4E;
+
+  /* ==========================================================================
+     2. FIGMA VARIABLE COLLECTION: Spacing
+     ========================================================================== */
+  --spacing-0: 0px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+
+  /* ==========================================================================
+     3. FIGMA VARIABLE COLLECTION: Radius
+     ========================================================================== */
+  --radius-0: 0px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-full: 9999px;
+
+  /* ==========================================================================
+     4. FIGMA VARIABLE COLLECTION: Typography
+     Only fonts existing in Figma:
+     - Inter for all text styles: Regular 12/14/17, Medium 22/28
+     - Baloo 2 Bold 52 only for display style and logo
+     - Noto Sans Devanagari as Devanagari fallback
+     ========================================================================== */
+  --font-family-text: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-display: 'Baloo 2', 'Noto Sans Devanagari', cursive, sans-serif;
+  --font-family-mono: 'Inter', monospace; /* Figma uses Inter for code numbers/tables */
+
+  /* Text styles */
+  --font-display: 700 52px/1.15 var(--font-family-display);
+  --font-h1: 500 28px/1.25 var(--font-family-text);
+  --font-h2: 500 22px/1.3 var(--font-family-text);
+  --font-body: 400 17px/1.5 var(--font-family-text);
+  --font-subtext: 400 14px/1.45 var(--font-family-text);
+  --font-caption: 400 12px/1.4 var(--font-family-text);
+
+  /* Elevation */
+  --elevation-subtle: 0px 4px 12px rgba(36, 27, 29, 0.08);
+
+  /* ==========================================================================
+     5. FIGMA VARIABLE COLLECTION: Semantic (Light Mode - Default)
+     ========================================================================== */
+  --bg-app: #FFFFFF;
+  --bg-surface: #FFF8FA;
+  --bg-surface-raised: #FFFFFF;
+  --text-primary: #171214;
+  --text-secondary: #6B5A5C;
+  --border-main: #EADEDE;
+  --accent-soft: #F2C7C7;
+  --accent-primary: #FFB7C5;
+  --color-success: #D5F3D8;
+  --color-error: #B42318;
+  --color-warning: #8A4F0B;
+  --color-focus: #171214;
+  --color-disabled: #D9CED0;
+
+  /* Component Aliases (Light) */
+  --color-background: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-surface-raised: var(--bg-surface-raised);
+  --color-background-subtle: var(--bg-surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-secondary);
+  --color-border: var(--border-main);
+  --color-border-hover: var(--accent-soft);
+  --color-primary-base: var(--accent-primary);
+  --color-primary-hover: var(--accent-soft);
+  --color-primary-dark: #F2A7B5;
+  --color-primary-subtle: #FFF0F3;
+}
+
+/* ==========================================================================
+   6. FIGMA VARIABLE COLLECTION: Semantic (Dark Mode)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primitive-ink: #F4E9EA;
+    --bg-app: #241B1D;
+    --bg-surface: #2E2325;
+    --bg-surface-raised: #2E2325;
+    --text-primary: #F4E9EA;
+    --text-secondary: #C9B7B9;
+    --border-main: #4A383C;
+    --accent-soft: #E39AAD;
+    --accent-primary: #E39AAD;
+    --color-success: #A8CDAA;
+    --color-error: #F29A93;
+    --color-warning: #E3A861;
+    --color-focus: #F4E9EA;
+    --color-disabled: #5C4A4E;
+
+    /* Component Aliases (Dark) */
+    --color-background: var(--bg-app);
+    --color-surface: var(--bg-surface);
+    --color-surface-raised: var(--bg-surface-raised);
+    --color-background-subtle: var(--bg-surface);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-tertiary: var(--text-secondary);
+    --color-border: var(--border-main);
+    --color-border-hover: var(--accent-primary);
+    --color-primary-base: var(--accent-primary);
+    --color-primary-hover: var(--accent-soft);
+    --color-primary-dark: #D58C9F;
+    --color-primary-subtle: #382B2E;
+
+    --elevation-subtle: 0px 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+[data-theme="dark"], .dark {
+  --primitive-ink: #F4E9EA;
+  --primitive-surface-light: #241B1D;
+  --bg-app: #241B1D;
+  --bg-surface: #2E2325;
+  --bg-surface-raised: #2E2325;
+  --text-primary: #F4E9EA;
+  --text-secondary: #C9B7B9;
+  --border-main: #4A383C;
+  --accent-soft: #E39AAD;
+  --accent-primary: #E39AAD;
+  --color-success: #A8CDAA;
+  --color-error: #F29A93;
+  --color-warning: #E3A861;
+  --color-focus: #F4E9EA;
+  --color-disabled: #5C4A4E;
+
+  /* Component Aliases (Dark) */
+  --color-background: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-surface-raised: var(--bg-surface-raised);
+  --color-background-subtle: var(--bg-surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-secondary);
+  --color-border: var(--border-main);
+  --color-border-hover: var(--accent-primary);
+  --color-primary-base: var(--accent-primary);
+  --color-primary-hover: var(--accent-soft);
+  --color-primary-dark: #D58C9F;
+  --color-primary-subtle: #382B2E;
+
+  --elevation-subtle: 0px 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Base resets & typography */
+html {
+  font-family: var(--font-family-text);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-text);
+  min-height: 100vh;
+}
+
+/* Custom utility classes */
+.font-display {
+  font-family: var(--font-family-display);
+}
+
+.font-text {
+  font-family: var(--font-family-text);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Keyframes & Motion Animations */
+@keyframes chip-drift {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-12px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.animate-chip-drift {
+  animation: chip-drift 8s ease-in-out infinite;
+}
+
+/* Reduced motion preference (WCAG 2.2 SC 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-name: none !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -18,3 +18,9 @@ data/uploads/
 data/temp/
 data/storage/
 storage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
