@@ -1,0 +1,43 @@
+exam_family,exam,student_type,stream
+Board,CBSE,class_9,
+Board,ICSE,class_9,
+Board,UP Board,class_9,
+Board,CBSE,class_10,
+Board,ICSE,class_10,
+Board,UP Board,class_10,
+Board,CBSE,class_11,Science
+Board,ICSE,class_11,Science
+Board,UP Board,class_11,Science
+JEE,JEE Main,class_11,Science
+NEET,NEET,class_11,Science
+Board,CBSE,class_11,Commerce
+Board,ICSE,class_11,Commerce
+Board,UP Board,class_11,Commerce
+Board,CBSE,class_11,Humanities
+Board,ICSE,class_11,Humanities
+Board,UP Board,class_11,Humanities
+Board,CBSE,class_12,Science
+Board,ICSE,class_12,Science
+Board,UP Board,class_12,Science
+JEE,JEE Main,class_12,Science
+NEET,NEET,class_12,Science
+Board,CBSE,class_12,Commerce
+Board,ICSE,class_12,Commerce
+Board,UP Board,class_12,Commerce
+Board,CBSE,class_12,Humanities
+Board,ICSE,class_12,Humanities
+Board,UP Board,class_12,Humanities
+JEE,JEE Main,dropper,
+NEET,NEET,dropper,
+SSC,SSC CGL,college_other,
+SSC,SSC CHSL,college_other,
+SSC,SSC MTS,college_other,
+SSC,SSC GD,college_other,
+SSC,SSC CPO,college_other,
+SSC,SSC Stenographer,college_other,
+Banking,IBPS PO,college_other,
+Banking,IBPS Clerk,college_other,
+Banking,SBI PO,college_other,
+Banking,SBI Clerk,college_other,
+Banking,RBI Grade B,college_other,
+Banking,RBI Assistant,college_other,
