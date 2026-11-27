@@ -1,0 +1,82 @@
+exam_family,exam,stage,stream,subject,class,chapter_no,chapter_name
+Competitive,NEET,,,Physics,11,1,Units and Measurements
+Competitive,NEET,,,Physics,11,2,Motion in a Straight Line
+Competitive,NEET,,,Physics,11,3,Motion in a Plane
+Competitive,NEET,,,Physics,11,4,Laws of Motion
+Competitive,NEET,,,Physics,11,5,"Work, Energy and Power"
+Competitive,NEET,,,Physics,11,6,System of Particles and Rotational Motion
+Competitive,NEET,,,Physics,11,7,Gravitation
+Competitive,NEET,,,Physics,11,8,Mechanical Properties of Solids
+Competitive,NEET,,,Physics,11,9,Mechanical Properties of Fluids
+Competitive,NEET,,,Physics,11,10,Thermal Properties of Matter
+Competitive,NEET,,,Physics,11,11,Thermodynamics
+Competitive,NEET,,,Physics,11,12,Kinetic Theory
+Competitive,NEET,,,Physics,11,13,Oscillations
+Competitive,NEET,,,Physics,11,14,Waves
+Competitive,NEET,,,Chemistry,11,1,Some Basic Concepts of Chemistry
+Competitive,NEET,,,Chemistry,11,2,Structure of Atom
+Competitive,NEET,,,Chemistry,11,3,Thermodynamics
+Competitive,NEET,,,Chemistry,11,4,Equilibrium
+Competitive,NEET,,,Chemistry,11,5,Redox Reactions
+Competitive,NEET,,,Chemistry,11,6,Classification of Elements and Periodicity in Properties
+Competitive,NEET,,,Chemistry,11,7,Chemical Bonding and Molecular Structure
+Competitive,NEET,,,Chemistry,11,8,Organic Chemistry: Some Basic Principles and Techniques
+Competitive,NEET,,,Chemistry,11,9,Hydrocarbons
+Competitive,NEET,,,Biology,11,1,Plant Kingdom
+Competitive,NEET,,,Biology,11,2,Morphology of Flowering Plants
+Competitive,NEET,,,Biology,11,3,Anatomy of Flowering Plants
+Competitive,NEET,,,Biology,11,4,Cell: The Unit of Life
+Competitive,NEET,,,Biology,11,5,Cell Cycle and Cell Division
+Competitive,NEET,,,Biology,11,6,Photosynthesis in Higher Plants
+Competitive,NEET,,,Biology,11,7,Respiration in Plants
+Competitive,NEET,,,Biology,11,8,Plant Growth and Development
+Competitive,NEET,,,Biology,11,9,The Living World
+Competitive,NEET,,,Biology,11,10,Biological Classification
+Competitive,NEET,,,Biology,11,11,Animal Kingdom
+Competitive,NEET,,,Biology,11,12,Structural Organisation in Animals
+Competitive,NEET,,,Biology,11,13,Biomolecules
+Competitive,NEET,,,Biology,11,14,Breathing and Exchange of Gases
+Competitive,NEET,,,Biology,11,15,Body Fluids and Circulation
+Competitive,NEET,,,Biology,11,16,Excretory Products and Their Elimination
+Competitive,NEET,,,Biology,11,17,Locomotion and Movement
+Competitive,NEET,,,Biology,11,18,Neural Control and Coordination
+Competitive,NEET,,,Biology,11,19,Chemical Coordination and Integration
+Competitive,NEET,,,Physics,12,1,Electric Charges and Fields
+Competitive,NEET,,,Physics,12,2,Electrostatic Potential and Capacitance
+Competitive,NEET,,,Physics,12,3,Current Electricity
+Competitive,NEET,,,Physics,12,4,Moving Charges and Magnetism
+Competitive,NEET,,,Physics,12,5,Magnetism and Matter
+Competitive,NEET,,,Physics,12,6,Electromagnetic Induction
+Competitive,NEET,,,Physics,12,7,Alternating Current
+Competitive,NEET,,,Physics,12,8,Electromagnetic Waves
+Competitive,NEET,,,Physics,12,9,Ray Optics and Optical Instruments
+Competitive,NEET,,,Physics,12,10,Wave Optics
+Competitive,NEET,,,Physics,12,11,Dual Nature of Radiation and Matter
+Competitive,NEET,,,Physics,12,12,Atoms
+Competitive,NEET,,,Physics,12,13,Nuclei
+Competitive,NEET,,,Physics,12,14,Semiconductor Electronics
+Competitive,NEET,,,Chemistry,12,1,Solutions
+Competitive,NEET,,,Chemistry,12,2,Electrochemistry
+Competitive,NEET,,,Chemistry,12,3,Chemical Kinetics
+Competitive,NEET,,,Chemistry,12,4,p-Block Elements (Groups 15 to 18)
+Competitive,NEET,,,Chemistry,12,5,The d- and f-Block Elements
+Competitive,NEET,,,Chemistry,12,6,Coordination Compounds
+Competitive,NEET,,,Chemistry,12,7,Haloalkanes and Haloarenes
+Competitive,NEET,,,Chemistry,12,8,"Alcohols, Phenols and Ethers"
+Competitive,NEET,,,Chemistry,12,9,"Aldehydes, Ketones and Carboxylic Acids"
+Competitive,NEET,,,Chemistry,12,10,Amines
+Competitive,NEET,,,Chemistry,12,11,Biomolecules
+Competitive,NEET,,,Chemistry,12,12,Principles Related to Practical Chemistry
+Competitive,NEET,,,Biology,12,1,Sexual Reproduction in Flowering Plants
+Competitive,NEET,,,Biology,12,2,Principles of Inheritance and Variation
+Competitive,NEET,,,Biology,12,3,Molecular Basis of Inheritance
+Competitive,NEET,,,Biology,12,4,Biotechnology: Principles and Processes
+Competitive,NEET,,,Biology,12,5,Biotechnology and Its Applications
+Competitive,NEET,,,Biology,12,6,Organisms and Populations
+Competitive,NEET,,,Biology,12,7,Ecosystem
+Competitive,NEET,,,Biology,12,8,Biodiversity and Conservation
+Competitive,NEET,,,Biology,12,9,Human Reproduction
+Competitive,NEET,,,Biology,12,10,Reproductive Health
+Competitive,NEET,,,Biology,12,11,Evolution
+Competitive,NEET,,,Biology,12,12,Human Health and Disease
+Competitive,NEET,,,Biology,12,13,Microbes in Human Welfare

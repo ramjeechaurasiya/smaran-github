@@ -1,0 +1,409 @@
+exam_family,exam,stage,stream,subject,class,chapter_no,chapter_name
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,1,Number System
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,2,Simplification
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,3,Percentage
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,4,Ratio and Proportion
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,5,Average
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,6,Profit and Loss
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,7,Simple Interest
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,8,Compound Interest
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,9,Time and Work
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,10,"Time, Speed and Distance"
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,11,Data Interpretation
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,12,Quadratic Equations
+Banking,IBPS PO,Preliminary,,Quantitative Aptitude,,13,Number Series
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,1,Puzzles
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,2,Seating Arrangement
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,3,Syllogism
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,4,Inequality
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,5,Blood Relations
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,6,Direction Sense
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,7,Coding-Decoding
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,8,Alphanumeric Series
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,9,Order and Ranking
+Banking,IBPS PO,Preliminary,,Reasoning Ability,,10,Input-Output
+Banking,IBPS PO,Preliminary,,English Language,,1,Reading Comprehension
+Banking,IBPS PO,Preliminary,,English Language,,2,Cloze Test
+Banking,IBPS PO,Preliminary,,English Language,,3,Error Detection
+Banking,IBPS PO,Preliminary,,English Language,,4,Sentence Rearrangement
+Banking,IBPS PO,Preliminary,,English Language,,5,Vocabulary
+Banking,IBPS PO,Preliminary,,English Language,,6,Grammar
+Banking,IBPS PO,Preliminary,,English Language,,7,Fill in the Blanks
+Banking,IBPS PO,Preliminary,,General and Banking Awareness,,1,Banking Awareness
+Banking,IBPS PO,Preliminary,,General and Banking Awareness,,2,Financial Awareness
+Banking,IBPS PO,Preliminary,,General and Banking Awareness,,3,Current Affairs
+Banking,IBPS PO,Preliminary,,General and Banking Awareness,,4,Static General Knowledge
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,1,Number System
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,2,Simplification
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,3,Percentage
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,4,Ratio and Proportion
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,5,Average
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,6,Profit and Loss
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,7,Simple Interest
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,8,Compound Interest
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,9,Time and Work
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,10,"Time, Speed and Distance"
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,11,Data Interpretation
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,12,Quadratic Equations
+Banking,IBPS PO,Main,,Data Analysis and Interpretation,,13,Number Series
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,1,Puzzles
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,2,Seating Arrangement
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,3,Syllogism
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,4,Inequality
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,5,Blood Relations
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,6,Direction Sense
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,7,Coding-Decoding
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,8,Alphanumeric Series
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,9,Order and Ranking
+Banking,IBPS PO,Main,,Reasoning and Computer Aptitude,,10,Input-Output
+Banking,IBPS PO,Main,,English Language,,1,Reading Comprehension
+Banking,IBPS PO,Main,,English Language,,2,Cloze Test
+Banking,IBPS PO,Main,,English Language,,3,Error Detection
+Banking,IBPS PO,Main,,English Language,,4,Sentence Rearrangement
+Banking,IBPS PO,Main,,English Language,,5,Vocabulary
+Banking,IBPS PO,Main,,English Language,,6,Grammar
+Banking,IBPS PO,Main,,English Language,,7,Fill in the Blanks
+Banking,IBPS PO,Main,,General Economy and Banking Awareness,,1,Banking Awareness
+Banking,IBPS PO,Main,,General Economy and Banking Awareness,,2,Financial Awareness
+Banking,IBPS PO,Main,,General Economy and Banking Awareness,,3,Current Affairs
+Banking,IBPS PO,Main,,General Economy and Banking Awareness,,4,Static General Knowledge
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,1,Number System
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,2,Simplification
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,3,Percentage
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,4,Ratio and Proportion
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,5,Average
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,6,Profit and Loss
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,7,Simple Interest
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,8,Compound Interest
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,9,Time and Work
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,10,"Time, Speed and Distance"
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,11,Data Interpretation
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,12,Quadratic Equations
+Banking,IBPS Clerk,Preliminary,,Quantitative Aptitude,,13,Number Series
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,1,Puzzles
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,2,Seating Arrangement
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,3,Syllogism
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,4,Inequality
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,5,Blood Relations
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,6,Direction Sense
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,7,Coding-Decoding
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,8,Alphanumeric Series
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,9,Order and Ranking
+Banking,IBPS Clerk,Preliminary,,Reasoning Ability,,10,Input-Output
+Banking,IBPS Clerk,Preliminary,,English Language,,1,Reading Comprehension
+Banking,IBPS Clerk,Preliminary,,English Language,,2,Cloze Test
+Banking,IBPS Clerk,Preliminary,,English Language,,3,Error Detection
+Banking,IBPS Clerk,Preliminary,,English Language,,4,Sentence Rearrangement
+Banking,IBPS Clerk,Preliminary,,English Language,,5,Vocabulary
+Banking,IBPS Clerk,Preliminary,,English Language,,6,Grammar
+Banking,IBPS Clerk,Preliminary,,English Language,,7,Fill in the Blanks
+Banking,IBPS Clerk,Preliminary,,General and Banking Awareness,,1,Banking Awareness
+Banking,IBPS Clerk,Preliminary,,General and Banking Awareness,,2,Financial Awareness
+Banking,IBPS Clerk,Preliminary,,General and Banking Awareness,,3,Current Affairs
+Banking,IBPS Clerk,Preliminary,,General and Banking Awareness,,4,Static General Knowledge
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,1,Number System
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,2,Simplification
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,3,Percentage
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,4,Ratio and Proportion
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,5,Average
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,6,Profit and Loss
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,7,Simple Interest
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,8,Compound Interest
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,9,Time and Work
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,10,"Time, Speed and Distance"
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,11,Data Interpretation
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,12,Quadratic Equations
+Banking,IBPS Clerk,Main,,Data Analysis and Interpretation,,13,Number Series
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,1,Puzzles
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,2,Seating Arrangement
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,3,Syllogism
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,4,Inequality
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,5,Blood Relations
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,6,Direction Sense
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,7,Coding-Decoding
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,8,Alphanumeric Series
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,9,Order and Ranking
+Banking,IBPS Clerk,Main,,Reasoning and Computer Aptitude,,10,Input-Output
+Banking,IBPS Clerk,Main,,English Language,,1,Reading Comprehension
+Banking,IBPS Clerk,Main,,English Language,,2,Cloze Test
+Banking,IBPS Clerk,Main,,English Language,,3,Error Detection
+Banking,IBPS Clerk,Main,,English Language,,4,Sentence Rearrangement
+Banking,IBPS Clerk,Main,,English Language,,5,Vocabulary
+Banking,IBPS Clerk,Main,,English Language,,6,Grammar
+Banking,IBPS Clerk,Main,,English Language,,7,Fill in the Blanks
+Banking,IBPS Clerk,Main,,General Economy and Banking Awareness,,1,Banking Awareness
+Banking,IBPS Clerk,Main,,General Economy and Banking Awareness,,2,Financial Awareness
+Banking,IBPS Clerk,Main,,General Economy and Banking Awareness,,3,Current Affairs
+Banking,IBPS Clerk,Main,,General Economy and Banking Awareness,,4,Static General Knowledge
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,1,Number System
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,2,Simplification
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,3,Percentage
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,4,Ratio and Proportion
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,5,Average
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,6,Profit and Loss
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,7,Simple Interest
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,8,Compound Interest
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,9,Time and Work
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,10,"Time, Speed and Distance"
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,11,Data Interpretation
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,12,Quadratic Equations
+Banking,SBI PO,Preliminary,,Quantitative Aptitude,,13,Number Series
+Banking,SBI PO,Preliminary,,Reasoning Ability,,1,Puzzles
+Banking,SBI PO,Preliminary,,Reasoning Ability,,2,Seating Arrangement
+Banking,SBI PO,Preliminary,,Reasoning Ability,,3,Syllogism
+Banking,SBI PO,Preliminary,,Reasoning Ability,,4,Inequality
+Banking,SBI PO,Preliminary,,Reasoning Ability,,5,Blood Relations
+Banking,SBI PO,Preliminary,,Reasoning Ability,,6,Direction Sense
+Banking,SBI PO,Preliminary,,Reasoning Ability,,7,Coding-Decoding
+Banking,SBI PO,Preliminary,,Reasoning Ability,,8,Alphanumeric Series
+Banking,SBI PO,Preliminary,,Reasoning Ability,,9,Order and Ranking
+Banking,SBI PO,Preliminary,,Reasoning Ability,,10,Input-Output
+Banking,SBI PO,Preliminary,,English Language,,1,Reading Comprehension
+Banking,SBI PO,Preliminary,,English Language,,2,Cloze Test
+Banking,SBI PO,Preliminary,,English Language,,3,Error Detection
+Banking,SBI PO,Preliminary,,English Language,,4,Sentence Rearrangement
+Banking,SBI PO,Preliminary,,English Language,,5,Vocabulary
+Banking,SBI PO,Preliminary,,English Language,,6,Grammar
+Banking,SBI PO,Preliminary,,English Language,,7,Fill in the Blanks
+Banking,SBI PO,Preliminary,,General and Banking Awareness,,1,Banking Awareness
+Banking,SBI PO,Preliminary,,General and Banking Awareness,,2,Financial Awareness
+Banking,SBI PO,Preliminary,,General and Banking Awareness,,3,Current Affairs
+Banking,SBI PO,Preliminary,,General and Banking Awareness,,4,Static General Knowledge
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,1,Number System
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,2,Simplification
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,3,Percentage
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,4,Ratio and Proportion
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,5,Average
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,6,Profit and Loss
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,7,Simple Interest
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,8,Compound Interest
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,9,Time and Work
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,10,"Time, Speed and Distance"
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,11,Data Interpretation
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,12,Quadratic Equations
+Banking,SBI PO,Main,,Data Analysis and Interpretation,,13,Number Series
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,1,Puzzles
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,2,Seating Arrangement
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,3,Syllogism
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,4,Inequality
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,5,Blood Relations
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,6,Direction Sense
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,7,Coding-Decoding
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,8,Alphanumeric Series
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,9,Order and Ranking
+Banking,SBI PO,Main,,Reasoning and Computer Aptitude,,10,Input-Output
+Banking,SBI PO,Main,,English Language,,1,Reading Comprehension
+Banking,SBI PO,Main,,English Language,,2,Cloze Test
+Banking,SBI PO,Main,,English Language,,3,Error Detection
+Banking,SBI PO,Main,,English Language,,4,Sentence Rearrangement
+Banking,SBI PO,Main,,English Language,,5,Vocabulary
+Banking,SBI PO,Main,,English Language,,6,Grammar
+Banking,SBI PO,Main,,English Language,,7,Fill in the Blanks
+Banking,SBI PO,Main,,General Economy and Banking Awareness,,1,Banking Awareness
+Banking,SBI PO,Main,,General Economy and Banking Awareness,,2,Financial Awareness
+Banking,SBI PO,Main,,General Economy and Banking Awareness,,3,Current Affairs
+Banking,SBI PO,Main,,General Economy and Banking Awareness,,4,Static General Knowledge
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,1,Number System
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,2,Simplification
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,3,Percentage
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,4,Ratio and Proportion
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,5,Average
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,6,Profit and Loss
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,7,Simple Interest
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,8,Compound Interest
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,9,Time and Work
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,10,"Time, Speed and Distance"
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,11,Data Interpretation
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,12,Quadratic Equations
+Banking,SBI Clerk,Preliminary,,Quantitative Aptitude,,13,Number Series
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,1,Puzzles
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,2,Seating Arrangement
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,3,Syllogism
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,4,Inequality
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,5,Blood Relations
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,6,Direction Sense
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,7,Coding-Decoding
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,8,Alphanumeric Series
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,9,Order and Ranking
+Banking,SBI Clerk,Preliminary,,Reasoning Ability,,10,Input-Output
+Banking,SBI Clerk,Preliminary,,English Language,,1,Reading Comprehension
+Banking,SBI Clerk,Preliminary,,English Language,,2,Cloze Test
+Banking,SBI Clerk,Preliminary,,English Language,,3,Error Detection
+Banking,SBI Clerk,Preliminary,,English Language,,4,Sentence Rearrangement
+Banking,SBI Clerk,Preliminary,,English Language,,5,Vocabulary
+Banking,SBI Clerk,Preliminary,,English Language,,6,Grammar
+Banking,SBI Clerk,Preliminary,,English Language,,7,Fill in the Blanks
+Banking,SBI Clerk,Preliminary,,General and Banking Awareness,,1,Banking Awareness
+Banking,SBI Clerk,Preliminary,,General and Banking Awareness,,2,Financial Awareness
+Banking,SBI Clerk,Preliminary,,General and Banking Awareness,,3,Current Affairs
+Banking,SBI Clerk,Preliminary,,General and Banking Awareness,,4,Static General Knowledge
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,1,Number System
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,2,Simplification
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,3,Percentage
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,4,Ratio and Proportion
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,5,Average
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,6,Profit and Loss
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,7,Simple Interest
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,8,Compound Interest
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,9,Time and Work
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,10,"Time, Speed and Distance"
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,11,Data Interpretation
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,12,Quadratic Equations
+Banking,SBI Clerk,Main,,Data Analysis and Interpretation,,13,Number Series
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,1,Puzzles
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,2,Seating Arrangement
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,3,Syllogism
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,4,Inequality
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,5,Blood Relations
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,6,Direction Sense
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,7,Coding-Decoding
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,8,Alphanumeric Series
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,9,Order and Ranking
+Banking,SBI Clerk,Main,,Reasoning and Computer Aptitude,,10,Input-Output
+Banking,SBI Clerk,Main,,English Language,,1,Reading Comprehension
+Banking,SBI Clerk,Main,,English Language,,2,Cloze Test
+Banking,SBI Clerk,Main,,English Language,,3,Error Detection
+Banking,SBI Clerk,Main,,English Language,,4,Sentence Rearrangement
+Banking,SBI Clerk,Main,,English Language,,5,Vocabulary
+Banking,SBI Clerk,Main,,English Language,,6,Grammar
+Banking,SBI Clerk,Main,,English Language,,7,Fill in the Blanks
+Banking,SBI Clerk,Main,,General Economy and Banking Awareness,,1,Banking Awareness
+Banking,SBI Clerk,Main,,General Economy and Banking Awareness,,2,Financial Awareness
+Banking,SBI Clerk,Main,,General Economy and Banking Awareness,,3,Current Affairs
+Banking,SBI Clerk,Main,,General Economy and Banking Awareness,,4,Static General Knowledge
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,1,Number System
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,2,Simplification
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,3,Percentage
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,4,Ratio and Proportion
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,5,Average
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,6,Profit and Loss
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,7,Simple Interest
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,8,Compound Interest
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,9,Time and Work
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,10,"Time, Speed and Distance"
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,11,Data Interpretation
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,12,Quadratic Equations
+Banking,RBI Grade B,Phase 1,,Quantitative Aptitude,,13,Number Series
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,1,Puzzles
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,2,Seating Arrangement
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,3,Syllogism
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,4,Inequality
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,5,Blood Relations
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,6,Direction Sense
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,7,Coding-Decoding
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,8,Alphanumeric Series
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,9,Order and Ranking
+Banking,RBI Grade B,Phase 1,,Reasoning Ability,,10,Input-Output
+Banking,RBI Grade B,Phase 1,,English Language,,1,Reading Comprehension
+Banking,RBI Grade B,Phase 1,,English Language,,2,Cloze Test
+Banking,RBI Grade B,Phase 1,,English Language,,3,Error Detection
+Banking,RBI Grade B,Phase 1,,English Language,,4,Sentence Rearrangement
+Banking,RBI Grade B,Phase 1,,English Language,,5,Vocabulary
+Banking,RBI Grade B,Phase 1,,English Language,,6,Grammar
+Banking,RBI Grade B,Phase 1,,English Language,,7,Fill in the Blanks
+Banking,RBI Grade B,Phase 1,,General and Banking Awareness,,1,Banking Awareness
+Banking,RBI Grade B,Phase 1,,General and Banking Awareness,,2,Financial Awareness
+Banking,RBI Grade B,Phase 1,,General and Banking Awareness,,3,Current Affairs
+Banking,RBI Grade B,Phase 1,,General and Banking Awareness,,4,Static General Knowledge
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,1,Number System
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,2,Simplification
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,3,Percentage
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,4,Ratio and Proportion
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,5,Average
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,6,Profit and Loss
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,7,Simple Interest
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,8,Compound Interest
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,9,Time and Work
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,10,"Time, Speed and Distance"
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,11,Data Interpretation
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,12,Quadratic Equations
+Banking,RBI Grade B,Phase 2,,Data Analysis and Interpretation,,13,Number Series
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,1,Puzzles
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,2,Seating Arrangement
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,3,Syllogism
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,4,Inequality
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,5,Blood Relations
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,6,Direction Sense
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,7,Coding-Decoding
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,8,Alphanumeric Series
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,9,Order and Ranking
+Banking,RBI Grade B,Phase 2,,Reasoning and Computer Aptitude,,10,Input-Output
+Banking,RBI Grade B,Phase 2,,English Language,,1,Reading Comprehension
+Banking,RBI Grade B,Phase 2,,English Language,,2,Cloze Test
+Banking,RBI Grade B,Phase 2,,English Language,,3,Error Detection
+Banking,RBI Grade B,Phase 2,,English Language,,4,Sentence Rearrangement
+Banking,RBI Grade B,Phase 2,,English Language,,5,Vocabulary
+Banking,RBI Grade B,Phase 2,,English Language,,6,Grammar
+Banking,RBI Grade B,Phase 2,,English Language,,7,Fill in the Blanks
+Banking,RBI Grade B,Phase 2,,General Economy and Banking Awareness,,1,Banking Awareness
+Banking,RBI Grade B,Phase 2,,General Economy and Banking Awareness,,2,Financial Awareness
+Banking,RBI Grade B,Phase 2,,General Economy and Banking Awareness,,3,Current Affairs
+Banking,RBI Grade B,Phase 2,,General Economy and Banking Awareness,,4,Static General Knowledge
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,1,Number System
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,2,Simplification
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,3,Percentage
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,4,Ratio and Proportion
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,5,Average
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,6,Profit and Loss
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,7,Simple Interest
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,8,Compound Interest
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,9,Time and Work
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,10,"Time, Speed and Distance"
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,11,Data Interpretation
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,12,Quadratic Equations
+Banking,RBI Assistant,Preliminary,,Quantitative Aptitude,,13,Number Series
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,1,Puzzles
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,2,Seating Arrangement
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,3,Syllogism
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,4,Inequality
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,5,Blood Relations
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,6,Direction Sense
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,7,Coding-Decoding
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,8,Alphanumeric Series
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,9,Order and Ranking
+Banking,RBI Assistant,Preliminary,,Reasoning Ability,,10,Input-Output
+Banking,RBI Assistant,Preliminary,,English Language,,1,Reading Comprehension
+Banking,RBI Assistant,Preliminary,,English Language,,2,Cloze Test
+Banking,RBI Assistant,Preliminary,,English Language,,3,Error Detection
+Banking,RBI Assistant,Preliminary,,English Language,,4,Sentence Rearrangement
+Banking,RBI Assistant,Preliminary,,English Language,,5,Vocabulary
+Banking,RBI Assistant,Preliminary,,English Language,,6,Grammar
+Banking,RBI Assistant,Preliminary,,English Language,,7,Fill in the Blanks
+Banking,RBI Assistant,Preliminary,,General and Banking Awareness,,1,Banking Awareness
+Banking,RBI Assistant,Preliminary,,General and Banking Awareness,,2,Financial Awareness
+Banking,RBI Assistant,Preliminary,,General and Banking Awareness,,3,Current Affairs
+Banking,RBI Assistant,Preliminary,,General and Banking Awareness,,4,Static General Knowledge
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,1,Number System
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,2,Simplification
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,3,Percentage
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,4,Ratio and Proportion
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,5,Average
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,6,Profit and Loss
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,7,Simple Interest
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,8,Compound Interest
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,9,Time and Work
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,10,"Time, Speed and Distance"
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,11,Data Interpretation
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,12,Quadratic Equations
+Banking,RBI Assistant,Main,,Data Analysis and Interpretation,,13,Number Series
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,1,Puzzles
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,2,Seating Arrangement
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,3,Syllogism
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,4,Inequality
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,5,Blood Relations
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,6,Direction Sense
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,7,Coding-Decoding
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,8,Alphanumeric Series
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,9,Order and Ranking
+Banking,RBI Assistant,Main,,Reasoning and Computer Aptitude,,10,Input-Output
+Banking,RBI Assistant,Main,,English Language,,1,Reading Comprehension
+Banking,RBI Assistant,Main,,English Language,,2,Cloze Test
+Banking,RBI Assistant,Main,,English Language,,3,Error Detection
+Banking,RBI Assistant,Main,,English Language,,4,Sentence Rearrangement
+Banking,RBI Assistant,Main,,English Language,,5,Vocabulary
+Banking,RBI Assistant,Main,,English Language,,6,Grammar
+Banking,RBI Assistant,Main,,English Language,,7,Fill in the Blanks
+Banking,RBI Assistant,Main,,General Economy and Banking Awareness,,1,Banking Awareness
+Banking,RBI Assistant,Main,,General Economy and Banking Awareness,,2,Financial Awareness
+Banking,RBI Assistant,Main,,General Economy and Banking Awareness,,3,Current Affairs
+Banking,RBI Assistant,Main,,General Economy and Banking Awareness,,4,Static General Knowledge

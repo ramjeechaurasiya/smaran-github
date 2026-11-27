@@ -1,0 +1,486 @@
+exam_family,exam,stage,stream,subject,class,chapter_no,chapter_name
+Boards,CBSE,,,Mathematics,9,1,Number Systems
+Boards,CBSE,,,Mathematics,9,2,Polynomials
+Boards,CBSE,,,Mathematics,9,3,Coordinate Geometry
+Boards,CBSE,,,Mathematics,9,4,Linear Equations in Two Variables
+Boards,CBSE,,,Mathematics,9,5,Introduction to Euclid's Geometry
+Boards,CBSE,,,Mathematics,9,6,Lines and Angles
+Boards,CBSE,,,Mathematics,9,7,Triangles
+Boards,CBSE,,,Mathematics,9,8,Quadrilaterals
+Boards,CBSE,,,Mathematics,9,9,Circles
+Boards,CBSE,,,Mathematics,9,10,Heron's Formula
+Boards,CBSE,,,Mathematics,9,11,Surface Areas and Volumes
+Boards,CBSE,,,Mathematics,9,12,Statistics
+Boards,CBSE,,,Mathematics,9,13,Probability
+Boards,CBSE,,,Science,9,1,Motion
+Boards,CBSE,,,Science,9,2,Force and Laws of Motion
+Boards,CBSE,,,Science,9,3,Gravitation
+Boards,CBSE,,,Science,9,4,Work and Energy
+Boards,CBSE,,,Science,9,5,Sound
+Boards,CBSE,,,Science,9,6,Matter in Our Surroundings
+Boards,CBSE,,,Science,9,7,Is Matter Around Us Pure?
+Boards,CBSE,,,Science,9,8,Atoms and Molecules
+Boards,CBSE,,,Science,9,9,Structure of the Atom
+Boards,CBSE,,,Science,9,10,The Fundamental Unit of Life
+Boards,CBSE,,,Science,9,11,Tissues
+Boards,CBSE,,,Science,9,12,Diversity in Living Organisms
+Boards,CBSE,,,Science,9,13,Why Do We Fall Ill?
+Boards,CBSE,,,Science,9,14,Natural Resources
+Boards,CBSE,,,Science,9,15,Improvement in Food Resources
+Boards,CBSE,,,Social Science,9,1,The French Revolution
+Boards,CBSE,,,Social Science,9,2,Socialism in Europe and the Russian Revolution
+Boards,CBSE,,,Social Science,9,3,Nazism and the Rise of Hitler
+Boards,CBSE,,,Social Science,9,4,Forest Society and Colonialism
+Boards,CBSE,,,Social Science,9,5,Pastoralists in the Modern World
+Boards,CBSE,,,Social Science,9,6,India: Size and Location
+Boards,CBSE,,,Social Science,9,7,Physical Features of India
+Boards,CBSE,,,Social Science,9,8,Drainage
+Boards,CBSE,,,Social Science,9,9,Climate
+Boards,CBSE,,,Social Science,9,10,Natural Vegetation and Wildlife
+Boards,CBSE,,,Social Science,9,11,Population
+Boards,CBSE,,,Social Science,9,12,What is Democracy? Why Democracy?
+Boards,CBSE,,,Social Science,9,13,Constitutional Design
+Boards,CBSE,,,Social Science,9,14,Electoral Politics
+Boards,CBSE,,,Social Science,9,15,Working of Institutions
+Boards,CBSE,,,Social Science,9,16,Democratic Rights
+Boards,CBSE,,,Social Science,9,17,The Story of Village Palampur
+Boards,CBSE,,,Social Science,9,18,People as Resource
+Boards,CBSE,,,Social Science,9,19,Poverty as a Challenge
+Boards,CBSE,,,Social Science,9,20,Food Security in India
+Boards,CBSE,,,English,9,1,The Fun They Had
+Boards,CBSE,,,English,9,2,The Sound of Music
+Boards,CBSE,,,English,9,3,The Little Girl
+Boards,CBSE,,,English,9,4,A Truly Beautiful Mind
+Boards,CBSE,,,English,9,5,The Snake and the Mirror
+Boards,CBSE,,,English,9,6,My Childhood
+Boards,CBSE,,,English,9,7,Reach for the Top
+Boards,CBSE,,,English,9,8,Kathmandu
+Boards,CBSE,,,English,9,9,If I Were You
+Boards,CBSE,,,English,9,10,The Lost Child
+Boards,CBSE,,,English,9,11,The Adventures of Toto
+Boards,CBSE,,,English,9,12,Iswaran the Storyteller
+Boards,CBSE,,,English,9,13,In the Kingdom of Fools
+Boards,CBSE,,,English,9,14,The Happy Prince
+Boards,CBSE,,,English,9,15,Weathering the Storm in Ersama
+Boards,CBSE,,,English,9,16,The Last Leaf
+Boards,CBSE,,,English,9,17,A House is Not a Home
+Boards,CBSE,,,English,9,18,The Accidental Tourist
+Boards,CBSE,,,English,9,19,The Beggar
+Boards,CBSE,,,Mathematics,10,1,Real Numbers
+Boards,CBSE,,,Mathematics,10,2,Polynomials
+Boards,CBSE,,,Mathematics,10,3,Pair of Linear Equations in Two Variables
+Boards,CBSE,,,Mathematics,10,4,Quadratic Equations
+Boards,CBSE,,,Mathematics,10,5,Arithmetic Progressions
+Boards,CBSE,,,Mathematics,10,6,Triangles
+Boards,CBSE,,,Mathematics,10,7,Coordinate Geometry
+Boards,CBSE,,,Mathematics,10,8,Introduction to Trigonometry
+Boards,CBSE,,,Mathematics,10,9,Some Applications of Trigonometry
+Boards,CBSE,,,Mathematics,10,10,Circles
+Boards,CBSE,,,Mathematics,10,11,Areas Related to Circles
+Boards,CBSE,,,Mathematics,10,12,Surface Areas and Volumes
+Boards,CBSE,,,Mathematics,10,13,Statistics
+Boards,CBSE,,,Mathematics,10,14,Probability
+Boards,CBSE,,,Science,10,1,Light: Reflection and Refraction
+Boards,CBSE,,,Science,10,2,The Human Eye and the Colourful World
+Boards,CBSE,,,Science,10,3,Electricity
+Boards,CBSE,,,Science,10,4,Magnetic Effects of Electric Current
+Boards,CBSE,,,Science,10,5,Chemical Reactions and Equations
+Boards,CBSE,,,Science,10,6,"Acids, Bases and Salts"
+Boards,CBSE,,,Science,10,7,Metals and Non-metals
+Boards,CBSE,,,Science,10,8,Carbon and Its Compounds
+Boards,CBSE,,,Science,10,9,Life Processes
+Boards,CBSE,,,Science,10,10,Control and Coordination
+Boards,CBSE,,,Science,10,11,How Do Organisms Reproduce?
+Boards,CBSE,,,Science,10,12,Heredity
+Boards,CBSE,,,Science,10,13,Our Environment
+Boards,CBSE,,,Social Science,10,1,The Rise of Nationalism in Europe
+Boards,CBSE,,,Social Science,10,2,Nationalism in India
+Boards,CBSE,,,Social Science,10,3,The Making of a Global World
+Boards,CBSE,,,Social Science,10,4,The Age of Industrialisation
+Boards,CBSE,,,Social Science,10,5,Print Culture and the Modern World
+Boards,CBSE,,,Social Science,10,6,Resources and Development
+Boards,CBSE,,,Social Science,10,7,Forest and Wildlife Resources
+Boards,CBSE,,,Social Science,10,8,Water Resources
+Boards,CBSE,,,Social Science,10,9,Agriculture
+Boards,CBSE,,,Social Science,10,10,Minerals and Energy Resources
+Boards,CBSE,,,Social Science,10,11,Manufacturing Industries
+Boards,CBSE,,,Social Science,10,12,Lifelines of National Economy
+Boards,CBSE,,,Social Science,10,13,Power Sharing
+Boards,CBSE,,,Social Science,10,14,Federalism
+Boards,CBSE,,,Social Science,10,15,"Gender, Religion and Caste"
+Boards,CBSE,,,Social Science,10,16,Political Parties
+Boards,CBSE,,,Social Science,10,17,Outcomes of Democracy
+Boards,CBSE,,,Social Science,10,18,Development
+Boards,CBSE,,,Social Science,10,19,Sectors of the Indian Economy
+Boards,CBSE,,,Social Science,10,20,Money and Credit
+Boards,CBSE,,,Social Science,10,21,Globalisation and the Indian Economy
+Boards,CBSE,,,Social Science,10,22,Consumer Rights
+Boards,CBSE,,,English,10,1,A Letter to God
+Boards,CBSE,,,English,10,2,Nelson Mandela: Long Walk to Freedom
+Boards,CBSE,,,English,10,3,Two Stories about Flying
+Boards,CBSE,,,English,10,4,From the Diary of Anne Frank
+Boards,CBSE,,,English,10,5,Glimpses of India
+Boards,CBSE,,,English,10,6,Mijbil the Otter
+Boards,CBSE,,,English,10,7,Madam Rides the Bus
+Boards,CBSE,,,English,10,8,The Sermon at Benares
+Boards,CBSE,,,English,10,9,The Proposal
+Boards,CBSE,,,English,10,10,A Triumph of Surgery
+Boards,CBSE,,,English,10,11,The Thief's Story
+Boards,CBSE,,,English,10,12,The Midnight Visitor
+Boards,CBSE,,,English,10,13,A Question of Trust
+Boards,CBSE,,,English,10,14,Footprints Without Feet
+Boards,CBSE,,,English,10,15,The Making of a Scientist
+Boards,CBSE,,,English,10,16,The Necklace
+Boards,CBSE,,,English,10,17,Bholi
+Boards,CBSE,,,English,10,18,The Book That Saved the Earth
+Boards,CBSE,,Science,Physics,11,1,Units and Measurements
+Boards,CBSE,,Science,Physics,11,2,Motion in a Straight Line
+Boards,CBSE,,Science,Physics,11,3,Motion in a Plane
+Boards,CBSE,,Science,Physics,11,4,Laws of Motion
+Boards,CBSE,,Science,Physics,11,5,"Work, Energy and Power"
+Boards,CBSE,,Science,Physics,11,6,System of Particles and Rotational Motion
+Boards,CBSE,,Science,Physics,11,7,Gravitation
+Boards,CBSE,,Science,Physics,11,8,Mechanical Properties of Solids
+Boards,CBSE,,Science,Physics,11,9,Mechanical Properties of Fluids
+Boards,CBSE,,Science,Physics,11,10,Thermal Properties of Matter
+Boards,CBSE,,Science,Physics,11,11,Thermodynamics
+Boards,CBSE,,Science,Physics,11,12,Kinetic Theory
+Boards,CBSE,,Science,Physics,11,13,Oscillations
+Boards,CBSE,,Science,Physics,11,14,Waves
+Boards,CBSE,,Science,Chemistry,11,1,Some Basic Concepts of Chemistry
+Boards,CBSE,,Science,Chemistry,11,2,Structure of Atom
+Boards,CBSE,,Science,Chemistry,11,3,Thermodynamics
+Boards,CBSE,,Science,Chemistry,11,4,Equilibrium
+Boards,CBSE,,Science,Chemistry,11,5,Redox Reactions
+Boards,CBSE,,Science,Chemistry,11,6,Classification of Elements and Periodicity in Properties
+Boards,CBSE,,Science,Chemistry,11,7,Chemical Bonding and Molecular Structure
+Boards,CBSE,,Science,Chemistry,11,8,Organic Chemistry: Some Basic Principles and Techniques
+Boards,CBSE,,Science,Chemistry,11,9,Hydrocarbons
+Boards,CBSE,,Science,Mathematics,11,1,Sets
+Boards,CBSE,,Science,Mathematics,11,2,Relations and Functions
+Boards,CBSE,,Science,Mathematics,11,3,Trigonometric Functions
+Boards,CBSE,,Science,Mathematics,11,4,Complex Numbers and Quadratic Equations
+Boards,CBSE,,Science,Mathematics,11,5,Linear Inequalities
+Boards,CBSE,,Science,Mathematics,11,6,Permutations and Combinations
+Boards,CBSE,,Science,Mathematics,11,7,Binomial Theorem
+Boards,CBSE,,Science,Mathematics,11,8,Sequences and Series
+Boards,CBSE,,Science,Mathematics,11,9,Straight Lines
+Boards,CBSE,,Science,Mathematics,11,10,Conic Sections
+Boards,CBSE,,Science,Mathematics,11,11,Introduction to Three-Dimensional Geometry
+Boards,CBSE,,Science,Mathematics,11,12,Limits and Derivatives
+Boards,CBSE,,Science,Mathematics,11,13,Statistics
+Boards,CBSE,,Science,Mathematics,11,14,Probability
+Boards,CBSE,,Science,Biology,11,1,The Living World
+Boards,CBSE,,Science,Biology,11,2,Biological Classification
+Boards,CBSE,,Science,Biology,11,3,Plant Kingdom
+Boards,CBSE,,Science,Biology,11,4,Animal Kingdom
+Boards,CBSE,,Science,Biology,11,5,Morphology of Flowering Plants
+Boards,CBSE,,Science,Biology,11,6,Anatomy of Flowering Plants
+Boards,CBSE,,Science,Biology,11,7,Structural Organisation in Animals
+Boards,CBSE,,Science,Biology,11,8,Cell: The Unit of Life
+Boards,CBSE,,Science,Biology,11,9,Biomolecules
+Boards,CBSE,,Science,Biology,11,10,Cell Cycle and Cell Division
+Boards,CBSE,,Science,Biology,11,11,Photosynthesis in Higher Plants
+Boards,CBSE,,Science,Biology,11,12,Respiration in Plants
+Boards,CBSE,,Science,Biology,11,13,Plant Growth and Development
+Boards,CBSE,,Science,Biology,11,14,Breathing and Exchange of Gases
+Boards,CBSE,,Science,Biology,11,15,Body Fluids and Circulation
+Boards,CBSE,,Science,Biology,11,16,Excretory Products and their Elimination
+Boards,CBSE,,Science,Biology,11,17,Locomotion and Movement
+Boards,CBSE,,Science,Biology,11,18,Neural Control and Coordination
+Boards,CBSE,,Science,Biology,11,19,Chemical Coordination and Integration
+Boards,CBSE,,Science,English,11,1,The Portrait of a Lady
+Boards,CBSE,,Science,English,11,2,A Photograph
+Boards,CBSE,,Science,English,11,3,We're Not Afraid to Die
+Boards,CBSE,,Science,English,11,4,Discovering Tut: the Saga Continues
+Boards,CBSE,,Science,English,11,5,The Laburnum Top
+Boards,CBSE,,Science,English,11,6,The Voice of the Rain
+Boards,CBSE,,Science,English,11,7,Childhood
+Boards,CBSE,,Science,English,11,8,The Adventure
+Boards,CBSE,,Science,English,11,9,Silk Road
+Boards,CBSE,,Science,English,11,10,Father to Son
+Boards,CBSE,,Science,Physics,12,1,Electric Charges and Fields
+Boards,CBSE,,Science,Physics,12,2,Electrostatic Potential and Capacitance
+Boards,CBSE,,Science,Physics,12,3,Current Electricity
+Boards,CBSE,,Science,Physics,12,4,Moving Charges and Magnetism
+Boards,CBSE,,Science,Physics,12,5,Magnetism and Matter
+Boards,CBSE,,Science,Physics,12,6,Electromagnetic Induction
+Boards,CBSE,,Science,Physics,12,7,Alternating Current
+Boards,CBSE,,Science,Physics,12,8,Electromagnetic Waves
+Boards,CBSE,,Science,Physics,12,9,Ray Optics and Optical Instruments
+Boards,CBSE,,Science,Physics,12,10,Wave Optics
+Boards,CBSE,,Science,Physics,12,11,Dual Nature of Radiation and Matter
+Boards,CBSE,,Science,Physics,12,12,Atoms
+Boards,CBSE,,Science,Physics,12,13,Nuclei
+Boards,CBSE,,Science,Physics,12,14,Semiconductor Electronics
+Boards,CBSE,,Science,Chemistry,12,1,Solutions
+Boards,CBSE,,Science,Chemistry,12,2,Electrochemistry
+Boards,CBSE,,Science,Chemistry,12,3,Chemical Kinetics
+Boards,CBSE,,Science,Chemistry,12,4,The d- and f-Block Elements
+Boards,CBSE,,Science,Chemistry,12,5,Coordination Compounds
+Boards,CBSE,,Science,Chemistry,12,6,Haloalkanes and Haloarenes
+Boards,CBSE,,Science,Chemistry,12,7,"Alcohols, Phenols and Ethers"
+Boards,CBSE,,Science,Chemistry,12,8,"Aldehydes, Ketones and Carboxylic Acids"
+Boards,CBSE,,Science,Chemistry,12,9,Amines
+Boards,CBSE,,Science,Chemistry,12,10,Biomolecules
+Boards,CBSE,,Science,Mathematics,12,1,Relations and Functions
+Boards,CBSE,,Science,Mathematics,12,2,Inverse Trigonometric Functions
+Boards,CBSE,,Science,Mathematics,12,3,Matrices
+Boards,CBSE,,Science,Mathematics,12,4,Determinants
+Boards,CBSE,,Science,Mathematics,12,5,Continuity and Differentiability
+Boards,CBSE,,Science,Mathematics,12,6,Applications of Derivatives
+Boards,CBSE,,Science,Mathematics,12,7,Integrals
+Boards,CBSE,,Science,Mathematics,12,8,Applications of Integrals
+Boards,CBSE,,Science,Mathematics,12,9,Differential Equations
+Boards,CBSE,,Science,Mathematics,12,10,Vector Algebra
+Boards,CBSE,,Science,Mathematics,12,11,Three-Dimensional Geometry
+Boards,CBSE,,Science,Mathematics,12,12,Linear Programming
+Boards,CBSE,,Science,Mathematics,12,13,Probability
+Boards,CBSE,,Science,Biology,12,1,Sexual Reproduction in Flowering Plants
+Boards,CBSE,,Science,Biology,12,2,Human Reproduction
+Boards,CBSE,,Science,Biology,12,3,Reproductive Health
+Boards,CBSE,,Science,Biology,12,4,Principles of Inheritance and Variation
+Boards,CBSE,,Science,Biology,12,5,Molecular Basis of Inheritance
+Boards,CBSE,,Science,Biology,12,6,Evolution
+Boards,CBSE,,Science,Biology,12,7,Human Health and Disease
+Boards,CBSE,,Science,Biology,12,8,Microbes in Human Welfare
+Boards,CBSE,,Science,Biology,12,9,Biotechnology: Principles and Processes
+Boards,CBSE,,Science,Biology,12,10,Biotechnology and its Applications
+Boards,CBSE,,Science,Biology,12,11,Organisms and Populations
+Boards,CBSE,,Science,Biology,12,12,Ecosystem
+Boards,CBSE,,Science,Biology,12,13,Biodiversity and Conservation
+Boards,CBSE,,Science,English,12,1,The Last Lesson
+Boards,CBSE,,Science,English,12,2,Lost Spring
+Boards,CBSE,,Science,English,12,3,Deep Water
+Boards,CBSE,,Science,English,12,4,The Rattrap
+Boards,CBSE,,Science,English,12,5,Indigo
+Boards,CBSE,,Science,English,12,6,Poets and Pancakes
+Boards,CBSE,,Science,English,12,7,The Interview
+Boards,CBSE,,Science,English,12,8,Going Places
+Boards,CBSE,,Science,English,12,9,My Mother at Sixty-Six
+Boards,CBSE,,Science,English,12,10,Keeping Quiet
+Boards,CBSE,,Science,English,12,11,A Thing of Beauty
+Boards,CBSE,,Science,English,12,12,A Roadside Stand
+Boards,CBSE,,Science,English,12,13,Aunt Jennifer's Tigers
+Boards,CBSE,,Commerce,Accountancy,11,1,Introduction to Accounting
+Boards,CBSE,,Commerce,Accountancy,11,2,Theory Base of Accounting
+Boards,CBSE,,Commerce,Accountancy,11,3,Recording of Transactions – I
+Boards,CBSE,,Commerce,Accountancy,11,4,Recording of Transactions – II
+Boards,CBSE,,Commerce,Accountancy,11,5,Bank Reconciliation Statement
+Boards,CBSE,,Commerce,Accountancy,11,6,Trial Balance and Rectification of Errors
+Boards,CBSE,,Commerce,Accountancy,11,7,"Depreciation, Provisions and Reserves"
+Boards,CBSE,,Commerce,Accountancy,11,8,Bills of Exchange
+Boards,CBSE,,Commerce,Accountancy,11,9,Financial Statements – I
+Boards,CBSE,,Commerce,Accountancy,11,10,Financial Statements – II
+Boards,CBSE,,Commerce,Accountancy,11,11,Accounts from Incomplete Records
+Boards,CBSE,,Commerce,Business Studies,11,1,Evolution and Fundamentals of Business
+Boards,CBSE,,Commerce,Business Studies,11,2,Forms of Business Organisation
+Boards,CBSE,,Commerce,Business Studies,11,3,"Public, Private and Global Enterprises"
+Boards,CBSE,,Commerce,Business Studies,11,4,Business Services
+Boards,CBSE,,Commerce,Business Studies,11,5,Emerging Modes of Business
+Boards,CBSE,,Commerce,Business Studies,11,6,Social Responsibilities of Business and Business Ethics
+Boards,CBSE,,Commerce,Business Studies,11,7,Sources of Business Finance
+Boards,CBSE,,Commerce,Business Studies,11,8,Small Business and Enterprises
+Boards,CBSE,,Commerce,Business Studies,11,9,Internal Trade
+Boards,CBSE,,Commerce,Business Studies,11,10,International Business
+Boards,CBSE,,Commerce,Economics,11,1,Introduction to Microeconomics
+Boards,CBSE,,Commerce,Economics,11,2,Theory of Consumer Behaviour
+Boards,CBSE,,Commerce,Economics,11,3,Production and Costs
+Boards,CBSE,,Commerce,Economics,11,4,Theory of Price Determination
+Boards,CBSE,,Commerce,Economics,11,5,Collection and Presentation of Data
+Boards,CBSE,,Commerce,Economics,11,6,Measures of Central Tendency
+Boards,CBSE,,Commerce,Economics,11,7,Correlation and Index Numbers
+Boards,CBSE,,Commerce,Economics,11,8,National Income and Economic Statistics
+Boards,CBSE,,Commerce,Mathematics,11,1,Sets
+Boards,CBSE,,Commerce,Mathematics,11,2,Relations and Functions
+Boards,CBSE,,Commerce,Mathematics,11,3,Trigonometric Functions
+Boards,CBSE,,Commerce,Mathematics,11,4,Complex Numbers and Quadratic Equations
+Boards,CBSE,,Commerce,Mathematics,11,5,Linear Inequalities
+Boards,CBSE,,Commerce,Mathematics,11,6,Permutations and Combinations
+Boards,CBSE,,Commerce,Mathematics,11,7,Binomial Theorem
+Boards,CBSE,,Commerce,Mathematics,11,8,Sequences and Series
+Boards,CBSE,,Commerce,Mathematics,11,9,Straight Lines
+Boards,CBSE,,Commerce,Mathematics,11,10,Conic Sections
+Boards,CBSE,,Commerce,Mathematics,11,11,Introduction to Three-Dimensional Geometry
+Boards,CBSE,,Commerce,Mathematics,11,12,Limits and Derivatives
+Boards,CBSE,,Commerce,Mathematics,11,13,Statistics
+Boards,CBSE,,Commerce,Mathematics,11,14,Probability
+Boards,CBSE,,Commerce,English,11,1,The Portrait of a Lady
+Boards,CBSE,,Commerce,English,11,2,A Photograph
+Boards,CBSE,,Commerce,English,11,3,We're Not Afraid to Die
+Boards,CBSE,,Commerce,English,11,4,Discovering Tut: the Saga Continues
+Boards,CBSE,,Commerce,English,11,5,The Laburnum Top
+Boards,CBSE,,Commerce,English,11,6,The Voice of the Rain
+Boards,CBSE,,Commerce,English,11,7,Childhood
+Boards,CBSE,,Commerce,English,11,8,The Adventure
+Boards,CBSE,,Commerce,English,11,9,Silk Road
+Boards,CBSE,,Commerce,English,11,10,Father to Son
+Boards,CBSE,,Commerce,Accountancy,12,1,Accounting for Not-for-Profit Organisations
+Boards,CBSE,,Commerce,Accountancy,12,2,Accounting for Partnership Firms – Fundamentals
+Boards,CBSE,,Commerce,Accountancy,12,3,Goodwill: Nature and Valuation
+Boards,CBSE,,Commerce,Accountancy,12,4,Change in the Profit-Sharing Ratio
+Boards,CBSE,,Commerce,Accountancy,12,5,Admission of a Partner
+Boards,CBSE,,Commerce,Accountancy,12,6,Retirement and Death of a Partner
+Boards,CBSE,,Commerce,Accountancy,12,7,Dissolution of a Partnership Firm
+Boards,CBSE,,Commerce,Accountancy,12,8,Accounting for Share Capital
+Boards,CBSE,,Commerce,Accountancy,12,9,Issue and Redemption of Debentures
+Boards,CBSE,,Commerce,Accountancy,12,10,Financial Statements of a Company
+Boards,CBSE,,Commerce,Accountancy,12,11,Analysis of Financial Statements
+Boards,CBSE,,Commerce,Accountancy,12,12,Accounting Ratios
+Boards,CBSE,,Commerce,Accountancy,12,13,Cash Flow Statement
+Boards,CBSE,,Commerce,Business Studies,12,1,Nature and Significance of Management
+Boards,CBSE,,Commerce,Business Studies,12,2,Principles of Management
+Boards,CBSE,,Commerce,Business Studies,12,3,Business Environment
+Boards,CBSE,,Commerce,Business Studies,12,4,Planning
+Boards,CBSE,,Commerce,Business Studies,12,5,Organising
+Boards,CBSE,,Commerce,Business Studies,12,6,Staffing
+Boards,CBSE,,Commerce,Business Studies,12,7,Directing
+Boards,CBSE,,Commerce,Business Studies,12,8,Controlling
+Boards,CBSE,,Commerce,Business Studies,12,9,Financial Management
+Boards,CBSE,,Commerce,Business Studies,12,10,Financial Markets
+Boards,CBSE,,Commerce,Business Studies,12,11,Marketing Management
+Boards,CBSE,,Commerce,Business Studies,12,12,Consumer Protection
+Boards,CBSE,,Commerce,Economics,12,1,National Income Accounting
+Boards,CBSE,,Commerce,Economics,12,2,Money and Banking
+Boards,CBSE,,Commerce,Economics,12,3,Determination of Income and Employment
+Boards,CBSE,,Commerce,Economics,12,4,Government Budget and the Economy
+Boards,CBSE,,Commerce,Economics,12,5,Balance of Payments and Foreign Exchange
+Boards,CBSE,,Commerce,Economics,12,6,Indian Economy on the Eve of Independence
+Boards,CBSE,,Commerce,Economics,12,7,Indian Economy (1950-1990)
+Boards,CBSE,,Commerce,Economics,12,8,"Liberalisation, Privatisation and Globalisation"
+Boards,CBSE,,Commerce,Economics,12,9,Current Challenges Facing Indian Economy
+Boards,CBSE,,Commerce,Economics,12,10,Development Experiences of India and Neighbours
+Boards,CBSE,,Commerce,Mathematics,12,1,Relations and Functions
+Boards,CBSE,,Commerce,Mathematics,12,2,Inverse Trigonometric Functions
+Boards,CBSE,,Commerce,Mathematics,12,3,Matrices
+Boards,CBSE,,Commerce,Mathematics,12,4,Determinants
+Boards,CBSE,,Commerce,Mathematics,12,5,Continuity and Differentiability
+Boards,CBSE,,Commerce,Mathematics,12,6,Applications of Derivatives
+Boards,CBSE,,Commerce,Mathematics,12,7,Integrals
+Boards,CBSE,,Commerce,Mathematics,12,8,Applications of Integrals
+Boards,CBSE,,Commerce,Mathematics,12,9,Differential Equations
+Boards,CBSE,,Commerce,Mathematics,12,10,Vector Algebra
+Boards,CBSE,,Commerce,Mathematics,12,11,Three-Dimensional Geometry
+Boards,CBSE,,Commerce,Mathematics,12,12,Linear Programming
+Boards,CBSE,,Commerce,Mathematics,12,13,Probability
+Boards,CBSE,,Commerce,English,12,1,The Last Lesson
+Boards,CBSE,,Commerce,English,12,2,Lost Spring
+Boards,CBSE,,Commerce,English,12,3,Deep Water
+Boards,CBSE,,Commerce,English,12,4,The Rattrap
+Boards,CBSE,,Commerce,English,12,5,Indigo
+Boards,CBSE,,Commerce,English,12,6,Poets and Pancakes
+Boards,CBSE,,Commerce,English,12,7,The Interview
+Boards,CBSE,,Commerce,English,12,8,Going Places
+Boards,CBSE,,Commerce,English,12,9,My Mother at Sixty-Six
+Boards,CBSE,,Commerce,English,12,10,Keeping Quiet
+Boards,CBSE,,Commerce,English,12,11,A Thing of Beauty
+Boards,CBSE,,Commerce,English,12,12,A Roadside Stand
+Boards,CBSE,,Commerce,English,12,13,Aunt Jennifer's Tigers
+Boards,CBSE,,Humanities,History,11,1,Writing and City Life
+Boards,CBSE,,Humanities,History,11,2,An Empire Across Three Continents
+Boards,CBSE,,Humanities,History,11,3,Nomadic Empires
+Boards,CBSE,,Humanities,History,11,4,The Three Orders
+Boards,CBSE,,Humanities,History,11,5,Changing Cultural Traditions
+Boards,CBSE,,Humanities,History,11,6,Displacing Indigenous Peoples
+Boards,CBSE,,Humanities,History,11,7,Paths to Modernisation
+Boards,CBSE,,Humanities,Geography,11,1,Geography as a Discipline
+Boards,CBSE,,Humanities,Geography,11,2,The Origin and Evolution of the Earth
+Boards,CBSE,,Humanities,Geography,11,3,Interior of the Earth
+Boards,CBSE,,Humanities,Geography,11,4,Distribution of Oceans and Continents
+Boards,CBSE,,Humanities,Geography,11,5,Geomorphic Processes and Landforms
+Boards,CBSE,,Humanities,Geography,11,6,Solar Radiation and Temperature
+Boards,CBSE,,Humanities,Geography,11,7,Atmospheric Circulation and Weather
+Boards,CBSE,,Humanities,Geography,11,8,Water in the Atmosphere
+Boards,CBSE,,Humanities,Geography,11,9,World Climate and Climate Change
+Boards,CBSE,,Humanities,Geography,11,10,Water (Oceans)
+Boards,CBSE,,Humanities,Geography,11,11,Life on the Earth and Biodiversity
+Boards,CBSE,,Humanities,Political Science,11,1,Constitution: Why and How?
+Boards,CBSE,,Humanities,Political Science,11,2,Rights in the Indian Constitution
+Boards,CBSE,,Humanities,Political Science,11,3,Election and Representation
+Boards,CBSE,,Humanities,Political Science,11,4,Executive
+Boards,CBSE,,Humanities,Political Science,11,5,Legislature
+Boards,CBSE,,Humanities,Political Science,11,6,Judiciary
+Boards,CBSE,,Humanities,Political Science,11,7,Federalism
+Boards,CBSE,,Humanities,Political Science,11,8,Local Governments
+Boards,CBSE,,Humanities,Political Science,11,9,Political Theory: An Introduction
+Boards,CBSE,,Humanities,Political Science,11,10,Freedom and Equality
+Boards,CBSE,,Humanities,Political Science,11,11,Social Justice and Rights
+Boards,CBSE,,Humanities,Political Science,11,12,"Citizenship, Nationalism and Secularism"
+Boards,CBSE,,Humanities,Economics,11,1,Introduction to Microeconomics
+Boards,CBSE,,Humanities,Economics,11,2,Theory of Consumer Behaviour
+Boards,CBSE,,Humanities,Economics,11,3,Production and Costs
+Boards,CBSE,,Humanities,Economics,11,4,Theory of Price Determination
+Boards,CBSE,,Humanities,Economics,11,5,Collection and Presentation of Data
+Boards,CBSE,,Humanities,Economics,11,6,Measures of Central Tendency
+Boards,CBSE,,Humanities,Economics,11,7,Correlation and Index Numbers
+Boards,CBSE,,Humanities,Economics,11,8,National Income and Economic Statistics
+Boards,CBSE,,Humanities,English,11,1,The Portrait of a Lady
+Boards,CBSE,,Humanities,English,11,2,A Photograph
+Boards,CBSE,,Humanities,English,11,3,We're Not Afraid to Die
+Boards,CBSE,,Humanities,English,11,4,Discovering Tut: the Saga Continues
+Boards,CBSE,,Humanities,English,11,5,The Laburnum Top
+Boards,CBSE,,Humanities,English,11,6,The Voice of the Rain
+Boards,CBSE,,Humanities,English,11,7,Childhood
+Boards,CBSE,,Humanities,English,11,8,The Adventure
+Boards,CBSE,,Humanities,English,11,9,Silk Road
+Boards,CBSE,,Humanities,English,11,10,Father to Son
+Boards,CBSE,,Humanities,History,12,1,"Bricks, Beads and Bones"
+Boards,CBSE,,Humanities,History,12,2,"Kings, Farmers and Towns"
+Boards,CBSE,,Humanities,History,12,3,"Kinship, Caste and Class"
+Boards,CBSE,,Humanities,History,12,4,"Thinkers, Beliefs and Buildings"
+Boards,CBSE,,Humanities,History,12,5,Through the Eyes of Travellers
+Boards,CBSE,,Humanities,History,12,6,Bhakti-Sufi Traditions
+Boards,CBSE,,Humanities,History,12,7,An Imperial Capital: Vijayanagara
+Boards,CBSE,,Humanities,History,12,8,"Peasants, Zamindars and the State"
+Boards,CBSE,,Humanities,History,12,9,Colonialism and the Countryside
+Boards,CBSE,,Humanities,History,12,10,Rebels and the Raj
+Boards,CBSE,,Humanities,History,12,11,Mahatma Gandhi and the Nationalist Movement
+Boards,CBSE,,Humanities,History,12,12,Framing the Constitution
+Boards,CBSE,,Humanities,Geography,12,1,Human Geography: Nature and Scope
+Boards,CBSE,,Humanities,Geography,12,2,The World Population: Distribution and Growth
+Boards,CBSE,,Humanities,Geography,12,3,Human Development
+Boards,CBSE,,Humanities,Geography,12,4,Primary Activities
+Boards,CBSE,,Humanities,Geography,12,5,Secondary Activities
+Boards,CBSE,,Humanities,Geography,12,6,Tertiary and Quaternary Activities
+Boards,CBSE,,Humanities,Geography,12,7,"Transport, Communication and Trade"
+Boards,CBSE,,Humanities,Geography,12,8,Human Settlements
+Boards,CBSE,,Humanities,Geography,12,9,Land Resources and Agriculture
+Boards,CBSE,,Humanities,Geography,12,10,Water Resources
+Boards,CBSE,,Humanities,Geography,12,11,Mineral and Energy Resources
+Boards,CBSE,,Humanities,Geography,12,12,Planning and Sustainable Development in India
+Boards,CBSE,,Humanities,Political Science,12,1,The End of Bipolarity
+Boards,CBSE,,Humanities,Political Science,12,2,Contemporary Centres of Power
+Boards,CBSE,,Humanities,Political Science,12,3,Contemporary South Asia
+Boards,CBSE,,Humanities,Political Science,12,4,International Organisations
+Boards,CBSE,,Humanities,Political Science,12,5,Security in the Contemporary World
+Boards,CBSE,,Humanities,Political Science,12,6,Environment and Natural Resources
+Boards,CBSE,,Humanities,Political Science,12,7,Globalisation
+Boards,CBSE,,Humanities,Political Science,12,8,Challenges of Nation Building
+Boards,CBSE,,Humanities,Political Science,12,9,Era of One-Party Dominance
+Boards,CBSE,,Humanities,Political Science,12,10,Politics of Planned Development
+Boards,CBSE,,Humanities,Political Science,12,11,India's External Relations
+Boards,CBSE,,Humanities,Political Science,12,12,The Crisis of Democratic Order
+Boards,CBSE,,Humanities,Political Science,12,13,Recent Developments in Indian Politics
+Boards,CBSE,,Humanities,Economics,12,1,National Income Accounting
+Boards,CBSE,,Humanities,Economics,12,2,Money and Banking
+Boards,CBSE,,Humanities,Economics,12,3,Determination of Income and Employment
+Boards,CBSE,,Humanities,Economics,12,4,Government Budget and the Economy
+Boards,CBSE,,Humanities,Economics,12,5,Balance of Payments and Foreign Exchange
+Boards,CBSE,,Humanities,Economics,12,6,Indian Economy on the Eve of Independence
+Boards,CBSE,,Humanities,Economics,12,7,Indian Economy (1950-1990)
+Boards,CBSE,,Humanities,Economics,12,8,"Liberalisation, Privatisation and Globalisation"
+Boards,CBSE,,Humanities,Economics,12,9,Current Challenges Facing Indian Economy
+Boards,CBSE,,Humanities,Economics,12,10,Development Experiences of India and Neighbours
+Boards,CBSE,,Humanities,English,12,1,The Last Lesson
+Boards,CBSE,,Humanities,English,12,2,Lost Spring
+Boards,CBSE,,Humanities,English,12,3,Deep Water
+Boards,CBSE,,Humanities,English,12,4,The Rattrap
+Boards,CBSE,,Humanities,English,12,5,Indigo
+Boards,CBSE,,Humanities,English,12,6,Poets and Pancakes
+Boards,CBSE,,Humanities,English,12,7,The Interview
+Boards,CBSE,,Humanities,English,12,8,Going Places
+Boards,CBSE,,Humanities,English,12,9,My Mother at Sixty-Six
+Boards,CBSE,,Humanities,English,12,10,Keeping Quiet
+Boards,CBSE,,Humanities,English,12,11,A Thing of Beauty
+Boards,CBSE,,Humanities,English,12,12,A Roadside Stand
+Boards,CBSE,,Humanities,English,12,13,Aunt Jennifer's Tigers

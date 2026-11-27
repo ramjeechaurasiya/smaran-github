@@ -1,0 +1,589 @@
+exam_family,exam,stage,stream,subject,class,chapter_no,chapter_name
+Boards,ICSE,,,Biology,9,1,Introducing Biology
+Boards,ICSE,,,Biology,9,2,Cell: The Unit of Life
+Boards,ICSE,,,Biology,9,3,Tissues: Plant and Animal Tissues
+Boards,ICSE,,,Biology,9,4,Diversity in Living Organisms
+Boards,ICSE,,,Biology,9,5,Flowering Plants
+Boards,ICSE,,,Biology,9,6,Health and Hygiene
+Boards,ICSE,,,Biology,9,7,Waste Generation and Management
+Boards,ICSE,,,Chemistry,9,1,The Language of Chemistry
+Boards,ICSE,,,Chemistry,9,2,Chemical Changes and Reactions
+Boards,ICSE,,,Chemistry,9,3,Water
+Boards,ICSE,,,Chemistry,9,4,Atomic Structure and Chemical Bonding
+Boards,ICSE,,,Chemistry,9,5,The Periodic Table
+Boards,ICSE,,,Chemistry,9,6,Study of the First Element: Hydrogen
+Boards,ICSE,,,Chemistry,9,7,Study of Gas Laws
+Boards,ICSE,,,Chemistry,9,8,Atmospheric Pollution
+Boards,ICSE,,,English,9,1,Drama: Julius Caesar (Acts I & II)
+Boards,ICSE,,,English,9,2,Prose: Bonku Babu's Friend
+Boards,ICSE,,,English,9,3,Prose: Oliver Asks for More
+Boards,ICSE,,,English,9,4,Prose: The Model Millionaire
+Boards,ICSE,,,English,9,5,Prose: The Home-coming
+Boards,ICSE,,,English,9,6,Prose: The Boy who Broke the Bank
+Boards,ICSE,,,English,9,7,Poetry: The Night Mail
+Boards,ICSE,,,English,9,8,Poetry: Skimbleshanks: The Railway Cat
+Boards,ICSE,,,English,9,9,"Poetry: I Remember, I Remember"
+Boards,ICSE,,,English,9,10,"Poetry: A Doctor's Journal Entry for August 6, 1945"
+Boards,ICSE,,,English,9,11,Poetry: A Work of Artifice
+Boards,ICSE,,,Hindi,9,1,Composition
+Boards,ICSE,,,Hindi,9,2,Letter Writing
+Boards,ICSE,,,Hindi,9,3,Comprehension
+Boards,ICSE,,,Hindi,9,4,Grammar
+Boards,ICSE,,,Hindi,9,5,Prescribed Texts
+Boards,ICSE,,,Mathematics,9,1,Rational and Irrational Numbers
+Boards,ICSE,,,Mathematics,9,2,Compound Interest
+Boards,ICSE,,,Mathematics,9,3,Expansions
+Boards,ICSE,,,Mathematics,9,4,Factorisation
+Boards,ICSE,,,Mathematics,9,5,Simultaneous Linear Equations
+Boards,ICSE,,,Mathematics,9,6,Indices/Exponents
+Boards,ICSE,,,Mathematics,9,7,Logarithms
+Boards,ICSE,,,Mathematics,9,8,Triangles
+Boards,ICSE,,,Mathematics,9,9,Mid-point Theorem
+Boards,ICSE,,,Mathematics,9,10,Pythagoras Theorem
+Boards,ICSE,,,Mathematics,9,11,Rectilinear Figures
+Boards,ICSE,,,Mathematics,9,12,Theorems on Area
+Boards,ICSE,,,Mathematics,9,13,Circle
+Boards,ICSE,,,Mathematics,9,14,Mensuration
+Boards,ICSE,,,Mathematics,9,15,Trigonometry
+Boards,ICSE,,,Mathematics,9,16,Statistics
+Boards,ICSE,,,Mathematics,9,17,Graphical Representation
+Boards,ICSE,,,Physics,9,1,Measurements and Experimentation
+Boards,ICSE,,,Physics,9,2,Motion in One Dimension
+Boards,ICSE,,,Physics,9,3,Laws of Motion
+Boards,ICSE,,,Physics,9,4,Fluids
+Boards,ICSE,,,Physics,9,5,Heat and Energy
+Boards,ICSE,,,Physics,9,6,Light
+Boards,ICSE,,,Physics,9,7,Sound
+Boards,ICSE,,,Biology,10,1,"Structure of Chromosomes, Cell Cycle and Cell Division"
+Boards,ICSE,,,Biology,10,2,Genetics
+Boards,ICSE,,,Biology,10,3,Absorption by Roots
+Boards,ICSE,,,Biology,10,4,Transpiration
+Boards,ICSE,,,Biology,10,5,Photosynthesis
+Boards,ICSE,,,Biology,10,6,Chemical Coordination in Plants
+Boards,ICSE,,,Biology,10,7,The Circulatory System
+Boards,ICSE,,,Biology,10,8,The Excretory System
+Boards,ICSE,,,Biology,10,9,The Nervous System and Sense Organs
+Boards,ICSE,,,Biology,10,10,The Endocrine System
+Boards,ICSE,,,Biology,10,11,The Reproductive System
+Boards,ICSE,,,Biology,10,12,Population
+Boards,ICSE,,,Biology,10,13,Human Evolution
+Boards,ICSE,,,Biology,10,14,Pollution
+Boards,ICSE,,,Chemistry,10,1,"Periodic Table, Periodic Properties and Variations"
+Boards,ICSE,,,Chemistry,10,2,Chemical Bonding
+Boards,ICSE,,,Chemistry,10,3,"Acids, Bases and Salts"
+Boards,ICSE,,,Chemistry,10,4,Analytical Chemistry
+Boards,ICSE,,,Chemistry,10,5,Mole Concept and Stoichiometry
+Boards,ICSE,,,Chemistry,10,6,Electrolysis
+Boards,ICSE,,,Chemistry,10,7,Metallurgy
+Boards,ICSE,,,Chemistry,10,8,Study of Compounds
+Boards,ICSE,,,Chemistry,10,9,Organic Chemistry
+Boards,ICSE,,,English,10,1,"Drama: Julius Caesar (Acts III, IV & V)"
+Boards,ICSE,,,English,10,2,Prose: With the Photographer
+Boards,ICSE,,,English,10,3,Prose: The Elevator
+Boards,ICSE,,,English,10,4,Prose: The Girl Who Can
+Boards,ICSE,,,English,10,5,Prose: The Pedestrian
+Boards,ICSE,,,English,10,6,Prose: The Last Lesson
+Boards,ICSE,,,English,10,7,Poetry: Haunted Houses
+Boards,ICSE,,,English,10,8,Poetry: The Glove and the Lions
+Boards,ICSE,,,English,10,9,Poetry: When Great Trees fall
+Boards,ICSE,,,English,10,10,Poetry: A Considerable Speck
+Boards,ICSE,,,English,10,11,Poetry: The Power of Music
+Boards,ICSE,,,Hindi,10,1,Composition
+Boards,ICSE,,,Hindi,10,2,Letter Writing
+Boards,ICSE,,,Hindi,10,3,Comprehension
+Boards,ICSE,,,Hindi,10,4,Grammar
+Boards,ICSE,,,Hindi,10,5,Prescribed Texts
+Boards,ICSE,,,Mathematics,10,1,GST
+Boards,ICSE,,,Mathematics,10,2,Banking
+Boards,ICSE,,,Mathematics,10,3,Shares and Dividends
+Boards,ICSE,,,Mathematics,10,4,Linear Inequations
+Boards,ICSE,,,Mathematics,10,5,Quadratic Equations in One Variable
+Boards,ICSE,,,Mathematics,10,6,Ratio and Proportion
+Boards,ICSE,,,Mathematics,10,7,Factorisation of Polynomials
+Boards,ICSE,,,Mathematics,10,8,Matrices
+Boards,ICSE,,,Mathematics,10,9,Arithmetic and Geometric Progression
+Boards,ICSE,,,Mathematics,10,10,Coordinate Geometry
+Boards,ICSE,,,Mathematics,10,11,Similarity
+Boards,ICSE,,,Mathematics,10,12,Loci
+Boards,ICSE,,,Mathematics,10,13,Circles
+Boards,ICSE,,,Mathematics,10,14,Constructions
+Boards,ICSE,,,Mathematics,10,15,Mensuration
+Boards,ICSE,,,Mathematics,10,16,Trigonometry
+Boards,ICSE,,,Mathematics,10,17,Statistics
+Boards,ICSE,,,Mathematics,10,18,Probability
+Boards,ICSE,,,Physics,10,1,"Force, Work, Power and Energy"
+Boards,ICSE,,,Physics,10,2,Light
+Boards,ICSE,,,Physics,10,3,Sound
+Boards,ICSE,,,Physics,10,4,Electricity and Magnetism
+Boards,ICSE,,,Physics,10,5,Heat
+Boards,ICSE,,,Physics,10,6,Modern Physics
+Boards,ICSE,,Science,Biology,11,1,Diversity of Living Organisms
+Boards,ICSE,,Science,Biology,11,2,Structural Organisation in Animals and Plants
+Boards,ICSE,,Science,Biology,11,3,Cell: Structure and Function
+Boards,ICSE,,Science,Biology,11,4,Plant Physiology
+Boards,ICSE,,Science,Biology,11,5,Human Physiology
+Boards,ICSE,,Science,Chemistry,11,1,Some Basic Concepts of Chemistry
+Boards,ICSE,,Science,Chemistry,11,2,Structure of Atom
+Boards,ICSE,,Science,Chemistry,11,3,Classification of Elements and Periodicity in Properties
+Boards,ICSE,,Science,Chemistry,11,4,Chemical Bonding and Molecular Structure
+Boards,ICSE,,Science,Chemistry,11,5,Chemical Thermodynamics
+Boards,ICSE,,Science,Chemistry,11,6,Equilibrium
+Boards,ICSE,,Science,Chemistry,11,7,Redox Reactions
+Boards,ICSE,,Science,Chemistry,11,8,Organic Chemistry: Some basic Principles and Techniques
+Boards,ICSE,,Science,Chemistry,11,9,Hydrocarbons
+Boards,ICSE,,Science,Computer Science,11,1,Numbers
+Boards,ICSE,,Science,Computer Science,11,2,Encodings
+Boards,ICSE,,Science,Computer Science,11,3,"Propositional Logic, Hardware Implementation and Arithmetic Operations"
+Boards,ICSE,,Science,Computer Science,11,4,Programming in Java
+Boards,ICSE,,Science,Computer Science,11,5,Objects
+Boards,ICSE,,Science,Computer Science,11,6,"Primitive Values, Wrapper Classes, Types and Casting"
+Boards,ICSE,,Science,Computer Science,11,7,Variables and Expressions
+Boards,ICSE,,Science,Computer Science,11,8,Statements and Scope
+Boards,ICSE,,Science,Computer Science,11,9,Methods
+Boards,ICSE,,Science,Computer Science,11,10,Arrays and Strings
+Boards,ICSE,,Science,Computer Science,11,11,Classes and Objects
+Boards,ICSE,,Science,Computer Science,11,12,Boolean Algebra and Computer Hardware
+Boards,ICSE,,Science,English,11,1,Drama: Macbeth (Acts I & II)
+Boards,ICSE,,Science,English,11,2,Prose: A Living God
+Boards,ICSE,,Science,English,11,3,Prose: Advice to Youth
+Boards,ICSE,,Science,English,11,4,Prose: The Paper Menagerie
+Boards,ICSE,,Science,English,11,5,Prose: The Great Automatic Grammatizator
+Boards,ICSE,,Science,English,11,6,"Prose: Thank You, Ma'am"
+Boards,ICSE,,Science,English,11,7,Poetry: Abhisara: The Tryst
+Boards,ICSE,,Science,English,11,8,Poetry: Why I Like the Hospital
+Boards,ICSE,,Science,English,11,9,Poetry: Sonnet 116
+Boards,ICSE,,Science,English,11,10,Poetry: Death of a Naturalist
+Boards,ICSE,,Science,English,11,11,Poetry: Strange Meeting
+Boards,ICSE,,Science,Hindi,11,1,Novel: Saara Akash
+Boards,ICSE,,Science,Hindi,11,2,Drama: Aashad Ka Ek Din
+Boards,ICSE,,Science,Hindi,11,3,Gadya Sanchaya: Puthra Prem
+Boards,ICSE,,Science,Hindi,11,4,Gadya Sanchaya: Gauri
+Boards,ICSE,,Science,Hindi,11,5,Gadya Sanchaya: Sharanagat
+Boards,ICSE,,Science,Hindi,11,6,Gadya Sanchaya: Sati
+Boards,ICSE,,Science,Hindi,11,7,Gadya Sanchaya: Dasi
+Boards,ICSE,,Science,Hindi,11,8,Gadya Sanchaya: Kya Nirash Hua Jai
+Boards,ICSE,,Science,Hindi,11,9,Gadya Sanchaya: Bhaktin
+Boards,ICSE,,Science,Hindi,11,10,Gadya Sanchaya: Sanskriti Hai Kya
+Boards,ICSE,,Science,Hindi,11,11,Gadya Sanchaya: Majburi
+Boards,ICSE,,Science,Hindi,11,12,Gadya Sanchaya: Motu Dukh
+Boards,ICSE,,Science,Hindi,11,13,Gadya Sanchaya: Sadhuon Ka Piyar
+Boards,ICSE,,Science,Hindi,11,14,Padya Sanchaya: Sakhi
+Boards,ICSE,,Science,Hindi,11,15,Padya Sanchaya: Balleela
+Boards,ICSE,,Science,Hindi,11,16,Padya Sanchaya: Ek Phool Ki Chah
+Boards,ICSE,,Science,Hindi,11,17,Padya Sanchaya: Aah Dharati Kitna Deti Hai
+Boards,ICSE,,Science,Hindi,11,18,Padya Sanchaya: Nadi Ke Dweep
+Boards,ICSE,,Science,Hindi,11,19,Padya Sanchaya: Tulsi Das Ke Pad
+Boards,ICSE,,Science,Mathematics,11,1,Sets and Functions
+Boards,ICSE,,Science,Mathematics,11,2,Algebra
+Boards,ICSE,,Science,Mathematics,11,3,Coordinate Geometry
+Boards,ICSE,,Science,Mathematics,11,4,Calculus
+Boards,ICSE,,Science,Mathematics,11,5,Statistics & Probability
+Boards,ICSE,,Science,Mathematics,11,6,Conic Section
+Boards,ICSE,,Science,Mathematics,11,7,Introduction to Three-Dimensional Geometry
+Boards,ICSE,,Science,Mathematics,11,8,Mathematical Reasoning
+Boards,ICSE,,Science,Mathematics,11,9,Statistics
+Boards,ICSE,,Science,Mathematics,11,10,Correlation Analysis
+Boards,ICSE,,Science,Mathematics,11,11,Index Numbers & Moving Averages
+Boards,ICSE,,Science,Physical Education,11,1,Concepts of Physical Education
+Boards,ICSE,,Science,Physical Education,11,2,Sports and Nutrition
+Boards,ICSE,,Science,Physical Education,11,3,Yoga
+Boards,ICSE,,Science,Physical Education,11,4,"Physical Fitness, Wellness and Lifestyle"
+Boards,ICSE,,Science,Physical Education,11,5,Children and Sports
+Boards,ICSE,,Science,Physical Education,11,6,Women and Sports
+Boards,ICSE,,Science,Physical Education,11,7,"Test, Measurement and Evaluation"
+Boards,ICSE,,Science,Physical Education,11,8,Fundamentals of Anatomy and Physiology in Sports
+Boards,ICSE,,Science,Physical Education,11,9,Kinesiology and Sports
+Boards,ICSE,,Science,Physical Education,11,10,Psychology and Sports
+Boards,ICSE,,Science,Physical Education,11,11,Training in Sports
+Boards,ICSE,,Science,Physics,11,1,Physical World and Measurement
+Boards,ICSE,,Science,Physics,11,2,Kinematics
+Boards,ICSE,,Science,Physics,11,3,Laws of Motion
+Boards,ICSE,,Science,Physics,11,4,"Work, Energy and Power"
+Boards,ICSE,,Science,Physics,11,5,Motion of System of Particles and Rigid Body
+Boards,ICSE,,Science,Physics,11,6,Gravitation
+Boards,ICSE,,Science,Physics,11,7,Properties of Bulk Matter
+Boards,ICSE,,Science,Physics,11,8,Heat and Thermodynamics
+Boards,ICSE,,Science,Physics,11,9,Behaviour of Perfect Gases and Kinetic Theory of Gases
+Boards,ICSE,,Science,Physics,11,10,Oscillations and Waves
+Boards,ICSE,,Science,Biology,12,1,Reproduction
+Boards,ICSE,,Science,Biology,12,2,Genetics and Evolution
+Boards,ICSE,,Science,Biology,12,3,Biology and Human Welfare
+Boards,ICSE,,Science,Biology,12,4,Biotechnology and its Applications
+Boards,ICSE,,Science,Biology,12,5,Ecology and Environment
+Boards,ICSE,,Science,Chemistry,12,1,Solutions
+Boards,ICSE,,Science,Chemistry,12,2,Electrochemistry
+Boards,ICSE,,Science,Chemistry,12,3,Chemical Kinetics
+Boards,ICSE,,Science,Chemistry,12,4,d -and f -Block Elements
+Boards,ICSE,,Science,Chemistry,12,5,Coordination Compounds
+Boards,ICSE,,Science,Chemistry,12,6,Haloalkanes and Haloarenes
+Boards,ICSE,,Science,Chemistry,12,7,"Alcohols, Phenols and Ethers"
+Boards,ICSE,,Science,Chemistry,12,8,"Aldehydes, Ketones and Carboxylic Acids"
+Boards,ICSE,,Science,Chemistry,12,9,Organic Compounds containing Nitrogen
+Boards,ICSE,,Science,Chemistry,12,10,Biomolecules
+Boards,ICSE,,Science,Computer Science,12,1,Boolean Algebra
+Boards,ICSE,,Science,Computer Science,12,2,Computer Hardware
+Boards,ICSE,,Science,Computer Science,12,3,Implementation of Algorithms to Solve Problems
+Boards,ICSE,,Science,Computer Science,12,4,Programming in Java (Review of Class XI)
+Boards,ICSE,,Science,Computer Science,12,5,Objects
+Boards,ICSE,,Science,Computer Science,12,6,"Primitive Values, Wrapper Classes, Types and Casting"
+Boards,ICSE,,Science,Computer Science,12,7,Variables and Expressions
+Boards,ICSE,,Science,Computer Science,12,8,Statements and Scope
+Boards,ICSE,,Science,Computer Science,12,9,Methods
+Boards,ICSE,,Science,Computer Science,12,10,Arrays and Strings
+Boards,ICSE,,Science,Computer Science,12,11,Recursion
+Boards,ICSE,,Science,Computer Science,12,12,"Inheritance, Interface and Polymorphism"
+Boards,ICSE,,Science,Computer Science,12,13,Data Structures
+Boards,ICSE,,Science,English,12,1,"Drama: Macbeth (Acts III, IV & V)"
+Boards,ICSE,,Science,English,12,2,Prose: Atithi / Guest
+Boards,ICSE,,Science,English,12,3,Prose: The Cookie Lady
+Boards,ICSE,,Science,English,12,4,Prose: There Will Come Soft Rains
+Boards,ICSE,,Science,English,12,5,Prose: Indigo
+Boards,ICSE,,Science,English,12,6,Prose: The Medicine Bag
+Boards,ICSE,,Science,English,12,7,Poetry: Telephone Conversation
+Boards,ICSE,,Science,English,12,8,Poetry: Tithonus
+Boards,ICSE,,Science,English,12,9,Poetry: Beethoven
+Boards,ICSE,,Science,English,12,10,Poetry: Small Towns and the River
+Boards,ICSE,,Science,English,12,11,Poetry: Death be not Proud
+Boards,ICSE,,Science,Hindi,12,1,Novel: Saara Akash
+Boards,ICSE,,Science,Hindi,12,2,Drama: Aashad Ka Ek Din
+Boards,ICSE,,Science,Hindi,12,3,Gadya Sanchaya: Puthra Prem
+Boards,ICSE,,Science,Hindi,12,4,Gadya Sanchaya: Gauri
+Boards,ICSE,,Science,Hindi,12,5,Gadya Sanchaya: Sharanagat
+Boards,ICSE,,Science,Hindi,12,6,Gadya Sanchaya: Sati
+Boards,ICSE,,Science,Hindi,12,7,Gadya Sanchaya: Dasi
+Boards,ICSE,,Science,Hindi,12,8,Gadya Sanchaya: Kya Nirash Hua Jai
+Boards,ICSE,,Science,Hindi,12,9,Gadya Sanchaya: Bhaktin
+Boards,ICSE,,Science,Hindi,12,10,Gadya Sanchaya: Sanskriti Hai Kya
+Boards,ICSE,,Science,Hindi,12,11,Gadya Sanchaya: Majburi
+Boards,ICSE,,Science,Hindi,12,12,Gadya Sanchaya: Motu Dukh
+Boards,ICSE,,Science,Hindi,12,13,Gadya Sanchaya: Sadhuon Ka Piyar
+Boards,ICSE,,Science,Hindi,12,14,Padya Sanchaya: Sakhi
+Boards,ICSE,,Science,Hindi,12,15,Padya Sanchaya: Balleela
+Boards,ICSE,,Science,Hindi,12,16,Padya Sanchaya: Ek Phool Ki Chah
+Boards,ICSE,,Science,Hindi,12,17,Padya Sanchaya: Aah Dharati Kitna Deti Hai
+Boards,ICSE,,Science,Hindi,12,18,Padya Sanchaya: Nadi Ke Dweep
+Boards,ICSE,,Science,Hindi,12,19,Padya Sanchaya: Tulsi Das Ke Pad
+Boards,ICSE,,Science,Mathematics,12,1,Relations and Functions
+Boards,ICSE,,Science,Mathematics,12,2,Algebra
+Boards,ICSE,,Science,Mathematics,12,3,Calculus
+Boards,ICSE,,Science,Mathematics,12,4,Probability
+Boards,ICSE,,Science,Mathematics,12,5,Vectors
+Boards,ICSE,,Science,Mathematics,12,6,Three-Dimensional Geometry
+Boards,ICSE,,Science,Mathematics,12,7,Applications of Integrals
+Boards,ICSE,,Science,Mathematics,12,8,Application of Calculus
+Boards,ICSE,,Science,Mathematics,12,9,Linear Regression
+Boards,ICSE,,Science,Mathematics,12,10,Linear Programming
+Boards,ICSE,,Science,Physical Education,12,1,Management of Sporting Events
+Boards,ICSE,,Science,Physical Education,12,2,Children and Women in Sports
+Boards,ICSE,,Science,Physical Education,12,3,Yoga and Lifestyle
+Boards,ICSE,,Science,Physical Education,12,4,Physical Education and Sports for CWSN
+Boards,ICSE,,Science,Physical Education,12,5,Sports and Nutrition
+Boards,ICSE,,Science,Physical Education,12,6,Test and Measurement in Sports
+Boards,ICSE,,Science,Physical Education,12,7,Physiology and Sports
+Boards,ICSE,,Science,Physical Education,12,8,Biomechanics and Sports
+Boards,ICSE,,Science,Physical Education,12,9,Psychology and Sports
+Boards,ICSE,,Science,Physical Education,12,10,Training in Sports
+Boards,ICSE,,Science,Physics,12,1,Electrostatics
+Boards,ICSE,,Science,Physics,12,2,Current Electricity
+Boards,ICSE,,Science,Physics,12,3,Magnetic Effects of Current and Magnetism
+Boards,ICSE,,Science,Physics,12,4,Electromagnetic Induction and Alternating Currents
+Boards,ICSE,,Science,Physics,12,5,Electromagnetic Waves
+Boards,ICSE,,Science,Physics,12,6,Optics
+Boards,ICSE,,Science,Physics,12,7,Dual Nature of Radiation and Matter
+Boards,ICSE,,Science,Physics,12,8,Atoms and Nuclei
+Boards,ICSE,,Science,Physics,12,9,Electronic Devices
+Boards,ICSE,,Commerce,Accounts,11,1,Introduction to Accounting
+Boards,ICSE,,Commerce,Accounts,11,2,"Journal, Ledger and Trial Balance"
+Boards,ICSE,,Commerce,Accounts,11,3,Bank Reconciliation Statement
+Boards,ICSE,,Commerce,Accounts,11,4,Depreciation
+Boards,ICSE,,Commerce,Accounts,11,5,Bills of Exchange
+Boards,ICSE,,Commerce,Accounts,11,6,Final Accounts
+Boards,ICSE,,Commerce,Accounts,11,7,Not-for-Profit Organisations
+Boards,ICSE,,Commerce,Accounts,11,8,Accounting from Incomplete Records
+Boards,ICSE,,Commerce,Accounts,11,9,Computerised Accounting
+Boards,ICSE,,Commerce,Accounts,11,10,Rectification of Errors
+Boards,ICSE,,Commerce,Accounts,11,11,Inventory Valuation
+Boards,ICSE,,Commerce,Business Studies,11,1,Business Environment
+Boards,ICSE,,Commerce,Business Studies,11,2,Entrepreneurship
+Boards,ICSE,,Commerce,Business Studies,11,3,Forms of Business Organisations
+Boards,ICSE,,Commerce,Business Studies,11,4,Business Communication
+Boards,ICSE,,Commerce,Business Studies,11,5,Sources of Business Finance
+Boards,ICSE,,Commerce,Business Studies,11,6,Internal Trade
+Boards,ICSE,,Commerce,Business Studies,11,7,International Business
+Boards,ICSE,,Commerce,Business Studies,11,8,Human Resource Management
+Boards,ICSE,,Commerce,Business Studies,11,9,Productivity and Technology
+Boards,ICSE,,Commerce,Commerce,11,1,Nature and Purpose of Business
+Boards,ICSE,,Commerce,Commerce,11,2,Forms of Business Organisations
+Boards,ICSE,,Commerce,Commerce,11,3,Stock Exchange
+Boards,ICSE,,Commerce,Commerce,11,4,Business Services
+Boards,ICSE,,Commerce,Commerce,11,5,Trade
+Boards,ICSE,,Commerce,Commerce,11,6,Internal Trade
+Boards,ICSE,,Commerce,Commerce,11,7,International Trade
+Boards,ICSE,,Commerce,Commerce,11,8,Transportation
+Boards,ICSE,,Commerce,Commerce,11,9,Warehousing
+Boards,ICSE,,Commerce,Commerce,11,10,Insurance
+Boards,ICSE,,Commerce,Commerce,11,11,Advertising and Sales Promotion
+Boards,ICSE,,Commerce,Economics,11,1,Basic Concepts of Economics
+Boards,ICSE,,Commerce,Economics,11,2,Theory of Consumer Behaviour
+Boards,ICSE,,Commerce,Economics,11,3,Theory of Demand
+Boards,ICSE,,Commerce,Economics,11,4,Elasticity of Demand
+Boards,ICSE,,Commerce,Economics,11,5,Theory of Supply
+Boards,ICSE,,Commerce,Economics,11,6,Market Mechanism
+Boards,ICSE,,Commerce,Economics,11,7,Theory of Production
+Boards,ICSE,,Commerce,Economics,11,8,Theory of Cost
+Boards,ICSE,,Commerce,Economics,11,9,Market Forms
+Boards,ICSE,,Commerce,English,11,1,Drama: Macbeth (Acts I & II)
+Boards,ICSE,,Commerce,English,11,2,Prose: A Living God
+Boards,ICSE,,Commerce,English,11,3,Prose: Advice to Youth
+Boards,ICSE,,Commerce,English,11,4,Prose: The Paper Menagerie
+Boards,ICSE,,Commerce,English,11,5,Prose: The Great Automatic Grammatizator
+Boards,ICSE,,Commerce,English,11,6,"Prose: Thank You, Ma'am"
+Boards,ICSE,,Commerce,English,11,7,Poetry: Abhisara: The Tryst
+Boards,ICSE,,Commerce,English,11,8,Poetry: Why I Like the Hospital
+Boards,ICSE,,Commerce,English,11,9,Poetry: Sonnet 116
+Boards,ICSE,,Commerce,English,11,10,Poetry: Death of a Naturalist
+Boards,ICSE,,Commerce,English,11,11,Poetry: Strange Meeting
+Boards,ICSE,,Commerce,Hindi,11,1,Novel: Saara Akash
+Boards,ICSE,,Commerce,Hindi,11,2,Drama: Aashad Ka Ek Din
+Boards,ICSE,,Commerce,Hindi,11,3,Gadya Sanchaya: Puthra Prem
+Boards,ICSE,,Commerce,Hindi,11,4,Gadya Sanchaya: Gauri
+Boards,ICSE,,Commerce,Hindi,11,5,Gadya Sanchaya: Sharanagat
+Boards,ICSE,,Commerce,Hindi,11,6,Gadya Sanchaya: Sati
+Boards,ICSE,,Commerce,Hindi,11,7,Gadya Sanchaya: Dasi
+Boards,ICSE,,Commerce,Hindi,11,8,Gadya Sanchaya: Kya Nirash Hua Jai
+Boards,ICSE,,Commerce,Hindi,11,9,Gadya Sanchaya: Bhaktin
+Boards,ICSE,,Commerce,Hindi,11,10,Gadya Sanchaya: Sanskriti Hai Kya
+Boards,ICSE,,Commerce,Hindi,11,11,Gadya Sanchaya: Majburi
+Boards,ICSE,,Commerce,Hindi,11,12,Gadya Sanchaya: Motu Dukh
+Boards,ICSE,,Commerce,Hindi,11,13,Gadya Sanchaya: Sadhuon Ka Piyar
+Boards,ICSE,,Commerce,Hindi,11,14,Padya Sanchaya: Sakhi
+Boards,ICSE,,Commerce,Hindi,11,15,Padya Sanchaya: Balleela
+Boards,ICSE,,Commerce,Hindi,11,16,Padya Sanchaya: Ek Phool Ki Chah
+Boards,ICSE,,Commerce,Hindi,11,17,Padya Sanchaya: Aah Dharati Kitna Deti Hai
+Boards,ICSE,,Commerce,Hindi,11,18,Padya Sanchaya: Nadi Ke Dweep
+Boards,ICSE,,Commerce,Hindi,11,19,Padya Sanchaya: Tulsi Das Ke Pad
+Boards,ICSE,,Commerce,Accounts,12,1,Partnership Accounts
+Boards,ICSE,,Commerce,Accounts,12,2,Joint Stock Company Accounts
+Boards,ICSE,,Commerce,Accounts,12,3,Financial Statement Analysis
+Boards,ICSE,,Commerce,Accounts,12,4,Cash Flow Statement
+Boards,ICSE,,Commerce,Accounts,12,5,Ratio Analysis
+Boards,ICSE,,Commerce,Accounts,12,6,Accounting Application of Electronic Spreadsheet
+Boards,ICSE,,Commerce,Accounts,12,7,Database Management System (DBMS)
+Boards,ICSE,,Commerce,Business Studies,12,1,Human Resource Management
+Boards,ICSE,,Commerce,Business Studies,12,2,Business Communication
+Boards,ICSE,,Commerce,Business Studies,12,3,Sources of Business Finance
+Boards,ICSE,,Commerce,Business Studies,12,4,Marketing Management
+Boards,ICSE,,Commerce,Business Studies,12,5,Financial Management
+Boards,ICSE,,Commerce,Business Studies,12,6,Regulators and Intermediaries
+Boards,ICSE,,Commerce,Business Studies,12,7,Productivity Enhancement and Emerging Business Trends
+Boards,ICSE,,Commerce,Commerce,12,1,Business Environment
+Boards,ICSE,,Commerce,Commerce,12,2,Financing
+Boards,ICSE,,Commerce,Commerce,12,3,Management
+Boards,ICSE,,Commerce,Commerce,12,4,Marketing
+Boards,ICSE,,Commerce,Economics,12,1,Demand
+Boards,ICSE,,Commerce,Economics,12,2,Elasticity of Demand
+Boards,ICSE,,Commerce,Economics,12,3,Supply
+Boards,ICSE,,Commerce,Economics,12,4,Market Mechanism
+Boards,ICSE,,Commerce,Economics,12,5,Concepts of Production
+Boards,ICSE,,Commerce,Economics,12,6,Cost and Revenue
+Boards,ICSE,,Commerce,Economics,12,7,Main Market Forms and Equilibrium of a Firm
+Boards,ICSE,,Commerce,Economics,12,8,Theory of Income and Employment
+Boards,ICSE,,Commerce,Economics,12,9,Money and Banking
+Boards,ICSE,,Commerce,Economics,12,10,Balance of Payments and Exchange Rate
+Boards,ICSE,,Commerce,Economics,12,11,Public Finance
+Boards,ICSE,,Commerce,Economics,12,12,National Income
+Boards,ICSE,,Commerce,English,12,1,"Drama: Macbeth (Acts III, IV & V)"
+Boards,ICSE,,Commerce,English,12,2,Prose: Atithi / Guest
+Boards,ICSE,,Commerce,English,12,3,Prose: The Cookie Lady
+Boards,ICSE,,Commerce,English,12,4,Prose: There Will Come Soft Rains
+Boards,ICSE,,Commerce,English,12,5,Prose: Indigo
+Boards,ICSE,,Commerce,English,12,6,Prose: The Medicine Bag
+Boards,ICSE,,Commerce,English,12,7,Poetry: Telephone Conversation
+Boards,ICSE,,Commerce,English,12,8,Poetry: Tithonus
+Boards,ICSE,,Commerce,English,12,9,Poetry: Beethoven
+Boards,ICSE,,Commerce,English,12,10,Poetry: Small Towns and the River
+Boards,ICSE,,Commerce,English,12,11,Poetry: Death be not Proud
+Boards,ICSE,,Commerce,Hindi,12,1,Novel: Saara Akash
+Boards,ICSE,,Commerce,Hindi,12,2,Drama: Aashad Ka Ek Din
+Boards,ICSE,,Commerce,Hindi,12,3,Gadya Sanchaya: Puthra Prem
+Boards,ICSE,,Commerce,Hindi,12,4,Gadya Sanchaya: Gauri
+Boards,ICSE,,Commerce,Hindi,12,5,Gadya Sanchaya: Sharanagat
+Boards,ICSE,,Commerce,Hindi,12,6,Gadya Sanchaya: Sati
+Boards,ICSE,,Commerce,Hindi,12,7,Gadya Sanchaya: Dasi
+Boards,ICSE,,Commerce,Hindi,12,8,Gadya Sanchaya: Kya Nirash Hua Jai
+Boards,ICSE,,Commerce,Hindi,12,9,Gadya Sanchaya: Bhaktin
+Boards,ICSE,,Commerce,Hindi,12,10,Gadya Sanchaya: Sanskriti Hai Kya
+Boards,ICSE,,Commerce,Hindi,12,11,Gadya Sanchaya: Majburi
+Boards,ICSE,,Commerce,Hindi,12,12,Gadya Sanchaya: Motu Dukh
+Boards,ICSE,,Commerce,Hindi,12,13,Gadya Sanchaya: Sadhuon Ka Piyar
+Boards,ICSE,,Commerce,Hindi,12,14,Padya Sanchaya: Sakhi
+Boards,ICSE,,Commerce,Hindi,12,15,Padya Sanchaya: Balleela
+Boards,ICSE,,Commerce,Hindi,12,16,Padya Sanchaya: Ek Phool Ki Chah
+Boards,ICSE,,Commerce,Hindi,12,17,Padya Sanchaya: Aah Dharati Kitna Deti Hai
+Boards,ICSE,,Commerce,Hindi,12,18,Padya Sanchaya: Nadi Ke Dweep
+Boards,ICSE,,Commerce,Hindi,12,19,Padya Sanchaya: Tulsi Das Ke Pad
+Boards,ICSE,,Humanities,English,11,1,Drama: Macbeth (Acts I & II)
+Boards,ICSE,,Humanities,English,11,2,Prose: A Living God
+Boards,ICSE,,Humanities,English,11,3,Prose: Advice to Youth
+Boards,ICSE,,Humanities,English,11,4,Prose: The Paper Menagerie
+Boards,ICSE,,Humanities,English,11,5,Prose: The Great Automatic Grammatizator
+Boards,ICSE,,Humanities,English,11,6,"Prose: Thank You, Ma'am"
+Boards,ICSE,,Humanities,English,11,7,Poetry: Abhisara: The Tryst
+Boards,ICSE,,Humanities,English,11,8,Poetry: Why I Like the Hospital
+Boards,ICSE,,Humanities,English,11,9,Poetry: Sonnet 116
+Boards,ICSE,,Humanities,English,11,10,Poetry: Death of a Naturalist
+Boards,ICSE,,Humanities,English,11,11,Poetry: Strange Meeting
+Boards,ICSE,,Humanities,Geography,11,1,Geography - its interdisciplinary approach and future prospects
+Boards,ICSE,,Humanities,Geography,11,2,Formation of the Earth
+Boards,ICSE,,Humanities,Geography,11,3,Changing Face of the Earth
+Boards,ICSE,,Humanities,Geography,11,4,Atmosphere
+Boards,ICSE,,Humanities,Geography,11,5,Climate
+Boards,ICSE,,Humanities,Geography,11,6,Water (Oceans)
+Boards,ICSE,,Humanities,Geography,11,7,Biosphere
+Boards,ICSE,,Humanities,Geography,11,8,Natural Hazards and Disasters
+Boards,ICSE,,Humanities,Geography,11,9,Map Work and Practical Geography
+Boards,ICSE,,Humanities,Hindi,11,1,Novel: Saara Akash
+Boards,ICSE,,Humanities,Hindi,11,2,Drama: Aashad Ka Ek Din
+Boards,ICSE,,Humanities,Hindi,11,3,Gadya Sanchaya: Puthra Prem
+Boards,ICSE,,Humanities,Hindi,11,4,Gadya Sanchaya: Gauri
+Boards,ICSE,,Humanities,Hindi,11,5,Gadya Sanchaya: Sharanagat
+Boards,ICSE,,Humanities,Hindi,11,6,Gadya Sanchaya: Sati
+Boards,ICSE,,Humanities,Hindi,11,7,Gadya Sanchaya: Dasi
+Boards,ICSE,,Humanities,Hindi,11,8,Gadya Sanchaya: Kya Nirash Hua Jai
+Boards,ICSE,,Humanities,Hindi,11,9,Gadya Sanchaya: Bhaktin
+Boards,ICSE,,Humanities,Hindi,11,10,Gadya Sanchaya: Sanskriti Hai Kya
+Boards,ICSE,,Humanities,Hindi,11,11,Gadya Sanchaya: Majburi
+Boards,ICSE,,Humanities,Hindi,11,12,Gadya Sanchaya: Motu Dukh
+Boards,ICSE,,Humanities,Hindi,11,13,Gadya Sanchaya: Sadhuon Ka Piyar
+Boards,ICSE,,Humanities,Hindi,11,14,Padya Sanchaya: Sakhi
+Boards,ICSE,,Humanities,Hindi,11,15,Padya Sanchaya: Balleela
+Boards,ICSE,,Humanities,Hindi,11,16,Padya Sanchaya: Ek Phool Ki Chah
+Boards,ICSE,,Humanities,Hindi,11,17,Padya Sanchaya: Aah Dharati Kitna Deti Hai
+Boards,ICSE,,Humanities,Hindi,11,18,Padya Sanchaya: Nadi Ke Dweep
+Boards,ICSE,,Humanities,Hindi,11,19,Padya Sanchaya: Tulsi Das Ke Pad
+Boards,ICSE,,Humanities,History,11,1,Emergence of the Colonial Economy
+Boards,ICSE,,Humanities,History,11,2,Social Movements
+Boards,ICSE,,Humanities,History,11,3,The Great Revolt of 1857
+Boards,ICSE,,Humanities,History,11,4,Early Indian Nationalism
+Boards,ICSE,,Humanities,History,11,5,The Indian National Movement
+Boards,ICSE,,Humanities,History,11,6,Towards Independence
+Boards,ICSE,,Humanities,Legal Studies,11,1,Introduction to Legal Studies
+Boards,ICSE,,Humanities,Legal Studies,11,2,Sources of Law
+Boards,ICSE,,Humanities,Legal Studies,11,3,Legal Institutions
+Boards,ICSE,,Humanities,Legal Studies,11,4,Law and Judiciary
+Boards,ICSE,,Humanities,Legal Studies,11,5,Family Law
+Boards,ICSE,,Humanities,Legal Studies,11,6,Civil and Criminal Law
+Boards,ICSE,,Humanities,Legal Studies,11,7,Contract Law
+Boards,ICSE,,Humanities,Legal Studies,11,8,Property Law
+Boards,ICSE,,Humanities,Legal Studies,11,9,Consumer Protection
+Boards,ICSE,,Humanities,Political Science,11,1,Introduction to Political Science
+Boards,ICSE,,Humanities,Political Science,11,2,The Origin of the State
+Boards,ICSE,,Humanities,Political Science,11,3,Political Ideologies
+Boards,ICSE,,Humanities,Political Science,11,4,Sovereignty
+Boards,ICSE,,Humanities,Political Science,11,5,Law
+Boards,ICSE,,Humanities,Political Science,11,6,Citizenship
+Boards,ICSE,,Humanities,Political Science,11,7,Rights and Duties
+Boards,ICSE,,Humanities,Political Science,11,8,Nationalism
+Boards,ICSE,,Humanities,Political Science,11,9,Constitutional Government and Democracy
+Boards,ICSE,,Humanities,Political Science,11,10,Election and Representation
+Boards,ICSE,,Humanities,Psychology,11,1,Introduction to Psychology
+Boards,ICSE,,Humanities,Psychology,11,2,Methods of Psychology
+Boards,ICSE,,Humanities,Psychology,11,3,Biological Basis of Behaviour
+Boards,ICSE,,Humanities,Psychology,11,4,"Sensation, Attention and Perception"
+Boards,ICSE,,Humanities,Psychology,11,5,Learning
+Boards,ICSE,,Humanities,Psychology,11,6,Memory
+Boards,ICSE,,Humanities,Psychology,11,7,Thinking and Intelligence
+Boards,ICSE,,Humanities,Psychology,11,8,Motivation and Emotion
+Boards,ICSE,,Humanities,Psychology,11,9,Lifespan Development
+Boards,ICSE,,Humanities,Psychology,11,10,Personality
+Boards,ICSE,,Humanities,Sociology,11,1,Sociology - The Discipline
+Boards,ICSE,,Humanities,Sociology,11,2,Basic Concepts
+Boards,ICSE,,Humanities,Sociology,11,3,Social Institutions
+Boards,ICSE,,Humanities,Sociology,11,4,Culture and Socialisation
+Boards,ICSE,,Humanities,Sociology,11,5,Social Stratification
+Boards,ICSE,,Humanities,Sociology,11,6,Social Control and Social Change
+Boards,ICSE,,Humanities,Sociology,11,7,Research Methodology
+Boards,ICSE,,Humanities,Sociology,11,8,Social Structure and Social Processes
+Boards,ICSE,,Humanities,English,12,1,"Drama: Macbeth (Acts III, IV & V)"
+Boards,ICSE,,Humanities,English,12,2,Prose: Atithi / Guest
+Boards,ICSE,,Humanities,English,12,3,Prose: The Cookie Lady
+Boards,ICSE,,Humanities,English,12,4,Prose: There Will Come Soft Rains
+Boards,ICSE,,Humanities,English,12,5,Prose: Indigo
+Boards,ICSE,,Humanities,English,12,6,Prose: The Medicine Bag
+Boards,ICSE,,Humanities,English,12,7,Poetry: Telephone Conversation
+Boards,ICSE,,Humanities,English,12,8,Poetry: Tithonus
+Boards,ICSE,,Humanities,English,12,9,Poetry: Beethoven
+Boards,ICSE,,Humanities,English,12,10,Poetry: Small Towns and the River
+Boards,ICSE,,Humanities,English,12,11,Poetry: Death be not Proud
+Boards,ICSE,,Humanities,Geography,12,1,Population
+Boards,ICSE,,Humanities,Geography,12,2,Migration
+Boards,ICSE,,Humanities,Geography,12,3,Human Settlements
+Boards,ICSE,,Humanities,Geography,12,4,Resources and Development
+Boards,ICSE,,Humanities,Geography,12,5,Agro-based Industries
+Boards,ICSE,,Humanities,Geography,12,6,Mineral and Energy Resources
+Boards,ICSE,,Humanities,Geography,12,7,Manufacturing Industries
+Boards,ICSE,,Humanities,Geography,12,8,Transport
+Boards,ICSE,,Humanities,Geography,12,9,International Trade
+Boards,ICSE,,Humanities,Geography,12,10,Environmental Management and Land Use
+Boards,ICSE,,Humanities,Geography,12,11,Map Work and Practical Geography
+Boards,ICSE,,Humanities,Hindi,12,1,Novel: Saara Akash
+Boards,ICSE,,Humanities,Hindi,12,2,Drama: Aashad Ka Ek Din
+Boards,ICSE,,Humanities,Hindi,12,3,Gadya Sanchaya: Puthra Prem
+Boards,ICSE,,Humanities,Hindi,12,4,Gadya Sanchaya: Gauri
+Boards,ICSE,,Humanities,Hindi,12,5,Gadya Sanchaya: Sharanagat
+Boards,ICSE,,Humanities,Hindi,12,6,Gadya Sanchaya: Sati
+Boards,ICSE,,Humanities,Hindi,12,7,Gadya Sanchaya: Dasi
+Boards,ICSE,,Humanities,Hindi,12,8,Gadya Sanchaya: Kya Nirash Hua Jai
+Boards,ICSE,,Humanities,Hindi,12,9,Gadya Sanchaya: Bhaktin
+Boards,ICSE,,Humanities,Hindi,12,10,Gadya Sanchaya: Sanskriti Hai Kya
+Boards,ICSE,,Humanities,Hindi,12,11,Gadya Sanchaya: Majburi
+Boards,ICSE,,Humanities,Hindi,12,12,Gadya Sanchaya: Motu Dukh
+Boards,ICSE,,Humanities,Hindi,12,13,Gadya Sanchaya: Sadhuon Ka Piyar
+Boards,ICSE,,Humanities,Hindi,12,14,Padya Sanchaya: Sakhi
+Boards,ICSE,,Humanities,Hindi,12,15,Padya Sanchaya: Balleela
+Boards,ICSE,,Humanities,Hindi,12,16,Padya Sanchaya: Ek Phool Ki Chah
+Boards,ICSE,,Humanities,Hindi,12,17,Padya Sanchaya: Aah Dharati Kitna Deti Hai
+Boards,ICSE,,Humanities,Hindi,12,18,Padya Sanchaya: Nadi Ke Dweep
+Boards,ICSE,,Humanities,Hindi,12,19,Padya Sanchaya: Tulsi Das Ke Pad
+Boards,ICSE,,Humanities,History,12,1,Towards Independence and Partition: the Last Phase (1935-1947)
+Boards,ICSE,,Humanities,History,12,2,Establishment of Indian Democracy (1947-1966)
+Boards,ICSE,,Humanities,History,12,3,Development of Indian Democracy (1964-1977)
+Boards,ICSE,,Humanities,History,12,4,India's Foreign Policy
+Boards,ICSE,,Humanities,History,12,5,Changing Nature of the Indian Economy and Society
+Boards,ICSE,,Humanities,History,12,6,Challenges to Indian Democracy
+Boards,ICSE,,Humanities,Legal Studies,12,1,Legal Profession
+Boards,ICSE,,Humanities,Legal Studies,12,2,Legal Services
+Boards,ICSE,,Humanities,Legal Studies,12,3,Alternative Dispute Resolution
+Boards,ICSE,,Humanities,Legal Studies,12,4,Human Rights
+Boards,ICSE,,Humanities,Legal Studies,12,5,International Law
+Boards,ICSE,,Humanities,Legal Studies,12,6,Environmental Law
+Boards,ICSE,,Humanities,Legal Studies,12,7,Intellectual Property Rights
+Boards,ICSE,,Humanities,Legal Studies,12,8,Technology and Law
+Boards,ICSE,,Humanities,Legal Studies,12,9,Business and Corporate Law
+Boards,ICSE,,Humanities,Political Science,12,1,Forms of Government
+Boards,ICSE,,Humanities,Political Science,12,2,Constitution
+Boards,ICSE,,Humanities,Political Science,12,3,Franchise and Representation
+Boards,ICSE,,Humanities,Political Science,12,4,The Legislature
+Boards,ICSE,,Humanities,Political Science,12,5,The Executive
+Boards,ICSE,,Humanities,Political Science,12,6,The Judiciary
+Boards,ICSE,,Humanities,Political Science,12,7,Indian Constitution
+Boards,ICSE,,Humanities,Political Science,12,8,Local Self-Government
+Boards,ICSE,,Humanities,Political Science,12,9,Constitutional Amendments
+Boards,ICSE,,Humanities,Political Science,12,10,International Relations
+Boards,ICSE,,Humanities,Psychology,12,1,Intelligence and Ability
+Boards,ICSE,,Humanities,Psychology,12,2,Personality
+Boards,ICSE,,Humanities,Psychology,12,3,Lifespan Development
+Boards,ICSE,,Humanities,Psychology,12,4,Stress and Stress Management
+Boards,ICSE,,Humanities,Psychology,12,5,Psychological Disorders and Psychotherapy
+Boards,ICSE,,Humanities,Psychology,12,6,Social Behaviour
+Boards,ICSE,,Humanities,Psychology,12,7,Attitudes
+Boards,ICSE,,Humanities,Psychology,12,8,Self and Identity
+Boards,ICSE,,Humanities,Psychology,12,9,Applications of Psychology
+Boards,ICSE,,Humanities,Sociology,12,1,Social Institutions
+Boards,ICSE,,Humanities,Sociology,12,2,Religion and Society
+Boards,ICSE,,Humanities,Sociology,12,3,Political Organisation
+Boards,ICSE,,Humanities,Sociology,12,4,Economic Organisation
+Boards,ICSE,,Humanities,Sociology,12,5,Social Stratification
+Boards,ICSE,,Humanities,Sociology,12,6,Social Change and Development
+Boards,ICSE,,Humanities,Sociology,12,7,Population and Society
+Boards,ICSE,,Humanities,Sociology,12,8,Social Problems and Social Movements

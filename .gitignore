@@ -28,3 +28,6 @@ Thumbs.db
 # Local mail tools
 mailpit.zip
 mailpit_bin/
+
+# Generated import reports
+syllabus-data/reports/
