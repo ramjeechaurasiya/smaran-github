@@ -31,3 +31,9 @@ mailpit_bin/
 
 # Generated import reports
 syllabus-data/reports/
+
+# Backups and coverage
+backups/
+*.dump
+coverage/
+.nyc_output/
