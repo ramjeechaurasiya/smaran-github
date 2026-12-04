@@ -49,12 +49,17 @@ export const strictOtpLimiter = rateLimit({
   },
 });
 
+export function extractSessionToken(req: Request): string | undefined {
+  return (
+    req.cookies?.['__Host-smaran_session'] ||
+    req.cookies?.['__Secure-smaran_session'] ||
+    req.cookies?.smaran_session
+  );
+}
+
 export async function requireAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const sessionToken =
-      req.cookies?.['__Host-smaran_session'] ||
-      req.cookies?.['__Secure-smaran_session'] ||
-      req.cookies?.smaran_session;
+    const sessionToken = extractSessionToken(req);
     if (!sessionToken) {
       res.status(401).json({ error: 'Authentication required. Please log in.' });
       return;
@@ -147,7 +152,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
 }
 
 export async function optionalAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
-  const sessionToken = req.cookies?.smaran_session;
+  const sessionToken = extractSessionToken(req);
   if (!sessionToken) {
     next();
     return;
