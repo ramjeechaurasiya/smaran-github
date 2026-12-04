@@ -1130,9 +1130,9 @@ export const HomePage: React.FC = () => {
             </div>
             <button
               type="button"
-              disabled
-              title="Coming soon"
-              className="self-start sm:self-center min-h-[44px] min-w-[44px] font-bold text-[13px] text-[#7B3F57] dark:text-[#E39AAD] hover:opacity-80 transition-opacity cursor-not-allowed opacity-90 inline-flex items-center justify-center"
+              id="btn-banner-revise-now"
+              onClick={() => navigate('/study?tab=revise&filter=due_today')}
+              className="self-start sm:self-center min-h-[44px] min-w-[44px] px-2.5 rounded-lg font-bold text-[13px] text-[#7B3F57] dark:text-[#FFB7C5] hover:underline hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171214] dark:focus-visible:ring-[#FFB7C5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2C7C7] dark:focus-visible:ring-offset-[#3B2A30] inline-flex items-center justify-center"
             >
               Revise now →
             </button>
@@ -1660,10 +1660,10 @@ export const HomePage: React.FC = () => {
           </span>
           <button
             type="button"
-            disabled
-            title="Coming soon"
-            aria-label="Revise now — Coming soon"
-            className="self-start sm:self-center min-h-[44px] min-w-[44px] py-2.5 px-6 rounded-xl font-bold text-xs sm:text-sm bg-[#7B3F57] dark:bg-[#FFB7C5] text-white dark:text-[#171214] opacity-80 cursor-not-allowed shadow-xs inline-flex items-center justify-center"
+            id="btn-bottom-revise-now"
+            aria-label="Revise now"
+            onClick={() => navigate('/study?tab=revise')}
+            className="self-start sm:self-center min-h-[44px] min-w-[44px] py-2.5 px-6 rounded-xl font-bold text-xs sm:text-sm bg-[#7B3F57] dark:bg-[#FFB7C5] text-white dark:text-[#171214] hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171214] dark:focus-visible:ring-[#F4E9EA] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#241B1D] shadow-xs inline-flex items-center justify-center"
           >
             Revise now
           </button>
