@@ -8,12 +8,18 @@ import {
   ShieldAlert,
   Zap,
 } from 'lucide-react';
-import { GEMINI_RPM } from '@smaran/shared';
+import {
+  CHAT_DAILY_CALLS,
+  GEMINI_RPM,
+  GEMINI_RPD_SOFT,
+  STUDENT_DAILY_CALLS,
+} from '@smaran/shared';
 import { api } from '../../lib/api.js';
 
 interface AiUsageData {
   provider?: string;
   student_daily_calls: number;
+  study_daily_calls?: number;
   calls_used: number;
   calls_remaining: number;
   chat_daily_calls: number;
@@ -27,6 +33,7 @@ interface AiUsageData {
   rpm_limiter: number;
   seconds_until_midnight_pt: number;
   resets_in_human: string;
+  resets_at_time?: string;
   history_7d: Array<{ day: string; count: number }>;
   feature_breakdown: {
     ocr: number;
@@ -116,14 +123,16 @@ export const AiUsageView: React.FC = () => {
   }
 
   const studentCallsUsed = usage.calls_used ?? 0;
-  const studentCallsLimit = usage.student_daily_calls ?? 45;
+  const studentCallsLimit = usage.student_daily_calls ?? STUDENT_DAILY_CALLS;
+  const chatCallsLimit = usage.chat_daily_calls ?? CHAT_DAILY_CALLS;
+  const studyCallsLimit = usage.study_daily_calls ?? Math.max(0, studentCallsLimit - chatCallsLimit);
   const globalCallsUsed = usage.gemini_calls_today ?? 0;
-  const globalCallsSoft = usage.gemini_rpd_soft ?? 480;
+  const globalCallsSoft = usage.gemini_rpd_soft ?? GEMINI_RPD_SOFT;
   const globalCallsHard = usage.gemini_rpd_hard ?? 500;
   const rpm = usage.rpm_limiter ?? GEMINI_RPM;
 
-  const studentPct = Math.min(100, Math.round((studentCallsUsed / studentCallsLimit) * 100));
-  const globalPct = Math.min(100, Math.round((globalCallsUsed / globalCallsHard) * 100));
+  const studentPct = studentCallsLimit > 0 ? Math.min(100, Math.round((studentCallsUsed / studentCallsLimit) * 100)) : 0;
+  const globalPct = globalCallsHard > 0 ? Math.min(100, Math.round((globalCallsUsed / globalCallsHard) * 100)) : 0;
 
   // Feature breakdown totals
   const totalFeatureCalls =
@@ -170,8 +179,11 @@ export const AiUsageView: React.FC = () => {
             >
               {studentCallsUsed} / {studentCallsLimit}
             </div>
-            <span className="text-[11px] text-[#6B5A5C] dark:text-[#C9B7B9] mt-0.5 block">
-              35 study & OCR · 10 chat
+            <span
+              id="ai-student-calls-breakdown"
+              className="text-[11px] text-[#6B5A5C] dark:text-[#C9B7B9] mt-0.5 block"
+            >
+              {studyCallsLimit} study &amp; OCR · {chatCallsLimit} chat
             </span>
           </div>
           {/* Progress bar */}

@@ -5,35 +5,78 @@ import { requireCsrf } from '../middleware/csrf.middleware.js';
 import { verifyActiveEnrollmentNode } from '../services/notes.service.js';
 import {
   AI_DAILY_LIMIT,
-  STUDENT_DAILY_CALLS,
   CHAT_DAILY_CALLS,
-  STUDY_DAILY_CALLS,
-  MAX_STUDENTS,
-  OCR_DAILY_LIMIT,
-  OCR_DAILY_PAGES,
-  OCR_MAX_PAGES_PER_FILE,
-  OCR_MAX_PAGES,
+  CHAT_MAX_QUESTION_CHARS,
+  DEFAULT_STUDENT_TIMEZONE,
   GEMINI_RPM,
   GEMINI_RPD_SOFT,
-  getQuotaDayKey,
-  getNextQuotaResetUtc,
-  formatResetTimeInTimezone,
-  DEFAULT_STUDENT_TIMEZONE,
-  AI_COPY,
+  MAX_STUDENT_ACCOUNTS,
+  OCR_DAILY_LIMIT,
+  OCR_DAILY_PAGES,
+  OCR_MAX_PAGES,
+  OCR_MAX_PAGES_PER_FILE,
+  STUDENT_DAILY_CALLS,
   TEST_HOOK_HEADERS,
+  AI_COPY,
+  formatResetTimeInTimezone,
+  getNextQuotaResetUtc,
+  getQuotaDayKey,
+  parsePositiveInt,
 } from '@smaran/shared';
 import { isTestHookAllowed } from '../server.js';
 import { getActiveUserEnrollment } from '../lib/syllabusQueries.js';
 import { getAIProvider } from '../services/ai/geminiProvider.js';
 import { MockAIProvider } from '../services/ai/mockProvider.js';
 import {
+  getResolvedAiQuotaConfig,
+  getStudentCallsToday,
   getStudentChatCallsToday,
   getStudentStudyCallsToday,
-  getStudentCallsToday,
+  getStudentTimezone,
 } from '../services/aiUsage.service.js';
 import { executeChatAction, stripHtml } from '../services/chat.service.js';
 
 export const aiRouter = express.Router();
+
+async function sendAiActionError(
+  res: Response,
+  userId: string,
+  err: any,
+  routeLabel: string
+): Promise<void> {
+  if (err?.status && err?.code) {
+    let resetTime: string | undefined = err.resetTime;
+    if (!resetTime && (err.code === 'AI_DAILY_QUOTA_EXHAUSTED' || err.code === 'AI_RATE_LIMIT')) {
+      const timezone = await getStudentTimezone(userId);
+      resetTime = formatResetTimeInTimezone(getNextQuotaResetUtc(), timezone);
+    }
+    let message: string = err.message || AI_COPY.ERROR_MESSAGE;
+    if (
+      err.code === 'AI_DAILY_QUOTA_EXHAUSTED' &&
+      resetTime &&
+      !message.toLowerCase().includes('come back after') &&
+      !message.toLowerCase().includes('reset')
+    ) {
+      message = `${message} Come back after ${resetTime}.`;
+    }
+    res.status(err.status).json({
+      error: message,
+      message,
+      code: err.code,
+      calls_remaining: err.callsRemaining,
+      chat_daily_calls: err.chatDailyCalls,
+      resets_at_time: resetTime,
+    });
+    return;
+  }
+
+  console.error(`Error in ${routeLabel}:`, err);
+  res.status(500).json({
+    error: AI_COPY.ERROR_TITLE,
+    message: AI_COPY.ERROR_MESSAGE,
+    code: 'AI_SERVICE_ERROR',
+  });
+}
 
 /**
  * GET /api/ai/usage
@@ -67,28 +110,38 @@ aiRouter.get('/usage', optionalAuth, async (req: Request, res: Response): Promis
     const resetsAt = nextReset.toISOString();
     const resetsAtTime = formatResetTimeInTimezone(nextReset, timezone);
 
-    const studentDailyCalls = parseInt(process.env.STUDENT_DAILY_CALLS || '', 10) || STUDENT_DAILY_CALLS;
-    const chatDailyCalls = parseInt(process.env.CHAT_DAILY_CALLS || '', 10) || CHAT_DAILY_CALLS;
-    const studyDailyCalls = parseInt(process.env.STUDY_DAILY_CALLS || '', 10) || Math.max(0, studentDailyCalls - chatDailyCalls);
-    const aiDailyLimit = parseInt(process.env.AI_DAILY_LIMIT || '', 10) || AI_DAILY_LIMIT;
-    const ocrMaxPagesPerFile = parseInt(process.env.OCR_MAX_PAGES_PER_FILE || '', 10) || OCR_MAX_PAGES_PER_FILE;
-    const ocrMaxPagesTyped = parseInt(process.env.OCR_MAX_PAGES || '', 10) || OCR_MAX_PAGES;
-    const maxStudents = parseInt(process.env.MAX_STUDENTS || '', 10) || MAX_STUDENTS;
+    const {
+      studentDailyCalls,
+      chatDailyCalls,
+      studyDailyCalls,
+      aiDailyLimit,
+    } = getResolvedAiQuotaConfig();
+    const ocrMaxPagesPerFile = parsePositiveInt(process.env.OCR_MAX_PAGES_PER_FILE, OCR_MAX_PAGES_PER_FILE);
+    const ocrMaxPagesTyped = parsePositiveInt(process.env.OCR_MAX_PAGES, OCR_MAX_PAGES);
+    const maxStudentAccounts = parsePositiveInt(process.env.MAX_STUDENT_ACCOUNTS, MAX_STUDENT_ACCOUNTS);
     const ocrMaxFileSizeMb = 5;
+
+    // Study share queries (study packs and OCR)
+    const studyCallsUsed = await getStudentStudyCallsToday(userId);
+
+    // Total calls query (for global limits)
+    const totalCallsUsed = await getStudentCallsToday(userId);
+    const totalCallsRemaining = Math.max(0, studentDailyCalls - totalCallsUsed);
 
     // Chat share queries
     const chatCallsUsed = await getStudentChatCallsToday(userId);
-    let chatCallsRemaining = Math.max(0, chatDailyCalls - chatCallsUsed);
+    let chatCallsRemaining = Math.min(
+      Math.max(0, chatDailyCalls - chatCallsUsed),
+      totalCallsRemaining
+    );
     if (allowTest && (req.headers[TEST_HOOK_HEADERS.ZERO_CHAT] === '1' || req.headers[TEST_HOOK_HEADERS.ZERO_CHAT] === 'true')) {
       chatCallsRemaining = 0;
     }
 
-    // Study share queries (study packs and OCR)
-    const studyCallsUsed = await getStudentStudyCallsToday(userId);
-    const studyCallsRemaining = Math.max(0, studyDailyCalls - studyCallsUsed);
-
-    // Total calls query (for global limits)
-    const totalCallsUsed = await getStudentCallsToday(userId);
+    const studyCallsRemaining = Math.min(
+      Math.max(0, studyDailyCalls - studyCallsUsed),
+      totalCallsRemaining
+    );
 
     const usageRes = await pool.query<{ count: string }>(
       `SELECT count(*)::int as count FROM ai_usage WHERE user_id = $1 AND day = $2 AND kind != 'ocr'`,
@@ -167,8 +220,8 @@ aiRouter.get('/usage', optionalAuth, async (req: Request, res: Response): Promis
     const countdownMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
     const countdownFormatted = `${countdownHours}h ${countdownMinutes}m`;
 
-    const rpmLimiter = parseInt(process.env.GEMINI_RPM || '', 10) || GEMINI_RPM;
-    const geminiRpdSoft = parseInt(process.env.GEMINI_RPD_SOFT || '', 10) || GEMINI_RPD_SOFT;
+    const rpmLimiter = parsePositiveInt(process.env.GEMINI_RPM, GEMINI_RPM);
+    const geminiRpdSoft = parsePositiveInt(process.env.GEMINI_RPD_SOFT, GEMINI_RPD_SOFT);
     const geminiRpdHard = 500;
 
     res.json({
@@ -181,7 +234,7 @@ aiRouter.get('/usage', optionalAuth, async (req: Request, res: Response): Promis
       study_calls_used: studyCallsUsed,
       study_calls_remaining: studyCallsRemaining,
       student_calls_used: totalCallsUsed,
-      student_calls_remaining: Math.max(0, studentDailyCalls - totalCallsUsed),
+      student_calls_remaining: totalCallsRemaining,
       calls_used: studyCallsUsed,
       calls_remaining: studyCallsRemaining,
       chat_daily_calls: chatDailyCalls,
@@ -198,7 +251,8 @@ aiRouter.get('/usage', optionalAuth, async (req: Request, res: Response): Promis
       ocr_max_pages_per_file: ocrMaxPagesPerFile,
       ocr_max_pages_typed: ocrMaxPagesTyped,
       ocr_max_file_size_mb: ocrMaxFileSizeMb,
-      max_students: maxStudents,
+      max_students: maxStudentAccounts,
+      max_student_accounts: maxStudentAccounts,
       gemini_calls_today: geminiCallsToday,
       gemini_calls_limit: geminiCallsLimit,
       gemini_rpd_soft: geminiRpdSoft,
@@ -328,24 +382,7 @@ aiRouter.post('/explain', requireAuth, async (req: Request, res: Response): Prom
       model: chatResult.model,
     });
   } catch (err: any) {
-    if (err.status && err.code) {
-      res.status(err.status).json({
-        error: err.message,
-        message: err.message,
-        code: err.code,
-        calls_remaining: err.callsRemaining,
-        chat_daily_calls: err.chatDailyCalls,
-        resets_at_time: err.resetTime,
-      });
-      return;
-    }
-
-    console.error('Error in POST /api/ai/explain:', err);
-    res.status(500).json({
-      error: AI_COPY.ERROR_TITLE,
-      message: AI_COPY.ERROR_MESSAGE,
-      code: 'AI_SERVICE_ERROR',
-    });
+    await sendAiActionError(res, userId, err, 'POST /api/ai/explain');
   }
 });
 
@@ -376,10 +413,15 @@ aiRouter.post('/chat', requireAuth, requireCsrf, async (req: Request, res: Respo
     return;
   }
 
-  if (effectiveQuestion.length > 1000) {
+  const maxQuestionChars = parsePositiveInt(
+    process.env.CHAT_MAX_QUESTION_CHARS,
+    CHAT_MAX_QUESTION_CHARS
+  );
+  if (effectiveQuestion.length > maxQuestionChars) {
+    const msg = `Question must be ${maxQuestionChars.toLocaleString('en-US')} characters or less`;
     res.status(400).json({
-      error: 'Question must be 1,000 characters or less',
-      message: 'Question must be 1,000 characters or less',
+      error: msg,
+      message: msg,
       code: 'QUESTION_TOO_LONG',
     });
     return;
@@ -517,22 +559,7 @@ aiRouter.post('/chat', requireAuth, requireCsrf, async (req: Request, res: Respo
         res.json(inFlightResult);
         return;
       } catch (err: any) {
-        if (err.status && err.code) {
-          res.status(err.status).json({
-            error: err.message,
-            message: err.message,
-            code: err.code,
-            calls_remaining: err.callsRemaining,
-            chat_daily_calls: err.chatDailyCalls,
-            resets_at_time: err.resetTime,
-          });
-          return;
-        }
-        res.status(500).json({
-          error: AI_COPY.ERROR_TITLE,
-          message: AI_COPY.ERROR_MESSAGE,
-          code: 'AI_SERVICE_ERROR',
-        });
+        await sendAiActionError(res, userId, err, 'POST /api/ai/chat (in-flight)');
         return;
       }
     }
@@ -662,24 +689,7 @@ aiRouter.post('/chat', requireAuth, requireCsrf, async (req: Request, res: Respo
       attempts: chatResult.attempts,
     });
   } catch (err: any) {
-    if (err.status && err.code) {
-      res.status(err.status).json({
-        error: err.message,
-        message: err.message,
-        code: err.code,
-        calls_remaining: err.callsRemaining,
-        chat_daily_calls: err.chatDailyCalls,
-        resets_at_time: err.resetTime,
-      });
-      return;
-    }
-
-    console.error('Error in POST /api/ai/chat:', err);
-    res.status(500).json({
-      error: AI_COPY.ERROR_TITLE,
-      message: AI_COPY.ERROR_MESSAGE,
-      code: 'AI_SERVICE_ERROR',
-    });
+    await sendAiActionError(res, userId, err, 'POST /api/ai/chat');
   } finally {
     if (inFlightKey) {
       inFlightChatRequests.delete(inFlightKey);

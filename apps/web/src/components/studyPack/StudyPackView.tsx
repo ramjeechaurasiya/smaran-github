@@ -17,6 +17,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
+  CHAT_DAILY_CALLS,
   STUDY_PACK_KINDS,
   StudyPackKind,
   ScopeLine,
@@ -164,6 +165,9 @@ export function getHonestErrorMessage(code?: string, status?: number, fallbackMs
   }
   if (c === 'CAPACITY_REACHED' || (status === 403 && (msg.includes('full') || msg.includes('capacity') || msg.includes('student'))) || msg.includes('full for now') || msg.includes('places taken')) {
     return fallbackMsg || 'Smaran is full for now. Please try again later.';
+  }
+  if (c === 'AI_DAILY_QUOTA_EXHAUSTED') {
+    return fallbackMsg || "Today's shared AI quota is finished. Come back tomorrow.";
   }
   if (
     c === 'AI_RATE_LIMIT' ||
@@ -1040,7 +1044,7 @@ export const StudyPackView: React.FC<StudyPackViewProps> = ({
   const handleExplainLanguage = async (lang: 'english' | 'hindi' | 'hinglish') => {
     setExplainLanguage(lang);
     if (!activePack) return;
-    const isZeroChat = (aiUsage?.chat_calls_remaining ?? 10) === 0;
+    const isZeroChat = (aiUsage?.chat_calls_remaining ?? CHAT_DAILY_CALLS) === 0;
     if (isZeroChat) return;
 
     try {
@@ -1053,6 +1057,9 @@ export const StudyPackView: React.FC<StudyPackViewProps> = ({
       window.dispatchEvent(new CustomEvent('smaran:ai-usage-updated'));
     } catch (err: any) {
       console.error('Failed to get AI explanation:', err);
+      showToast(err?.data?.message || err?.message || 'Failed to update AI explanation.');
+      await fetchAiUsage().catch(() => {});
+      window.dispatchEvent(new CustomEvent('smaran:ai-usage-updated'));
     } finally {
       setIsExplaining(false);
     }
@@ -1062,7 +1069,7 @@ export const StudyPackView: React.FC<StudyPackViewProps> = ({
   const handleExplainNotYet = async () => {
     setExplainUnderstood(false);
     if (!activePack) return;
-    const isZeroChat = (aiUsage?.chat_calls_remaining ?? 10) === 0;
+    const isZeroChat = (aiUsage?.chat_calls_remaining ?? CHAT_DAILY_CALLS) === 0;
     if (isZeroChat) return;
 
     try {
@@ -1075,6 +1082,9 @@ export const StudyPackView: React.FC<StudyPackViewProps> = ({
       window.dispatchEvent(new CustomEvent('smaran:ai-usage-updated'));
     } catch (err: any) {
       console.error('Failed to get alternate AI explanation:', err);
+      showToast(err?.data?.message || err?.message || 'Failed to get alternate explanation.');
+      await fetchAiUsage().catch(() => {});
+      window.dispatchEvent(new CustomEvent('smaran:ai-usage-updated'));
     } finally {
       setIsExplaining(false);
     }
@@ -1082,7 +1092,7 @@ export const StudyPackView: React.FC<StudyPackViewProps> = ({
 
   // Chat follow-up handler
   const handleSendChat = async () => {
-    const isZeroChat = (aiUsage?.chat_calls_remaining ?? 10) === 0;
+    const isZeroChat = (aiUsage?.chat_calls_remaining ?? CHAT_DAILY_CALLS) === 0;
     if (!chatInput.trim() || isChatSending || isZeroChat) return;
     const msg = chatInput.trim();
     setChatInput('');
@@ -1096,7 +1106,9 @@ export const StudyPackView: React.FC<StudyPackViewProps> = ({
       window.dispatchEvent(new CustomEvent('smaran:ai-usage-updated'));
     } catch (err: any) {
       console.error('Failed to send chat message:', err);
-      showToast(err.message || 'Failed to send chat');
+      showToast(err?.data?.message || err?.message || 'Failed to send chat');
+      await fetchAiUsage().catch(() => {});
+      window.dispatchEvent(new CustomEvent('smaran:ai-usage-updated'));
     } finally {
       setIsChatSending(false);
     }

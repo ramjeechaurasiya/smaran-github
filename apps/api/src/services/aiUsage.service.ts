@@ -10,19 +10,39 @@ import {
   DEFAULT_STUDENT_TIMEZONE,
   AI_COPY,
   pluralize,
+  parsePositiveInt,
 } from '@smaran/shared';
 
+export interface ResolvedAiQuotaConfig {
+  studentDailyCalls: number;
+  chatDailyCalls: number;
+  studyDailyCalls: number;
+  aiDailyLimit: number;
+}
+
 /**
- * Validates that study share + chat share sum to STUDENT_DAILY_CALLS.
- * Logs a warning at start if configured env values do not fit.
+ * Resolves per-student daily AI quota settings from env with safe fallbacks.
+ */
+export function getResolvedAiQuotaConfig(): ResolvedAiQuotaConfig {
+  const studentDailyCalls = parsePositiveInt(process.env.STUDENT_DAILY_CALLS, STUDENT_DAILY_CALLS);
+  const chatDailyCalls = parsePositiveInt(process.env.CHAT_DAILY_CALLS, CHAT_DAILY_CALLS);
+  const fallbackStudy = process.env.CHAT_DAILY_CALLS || process.env.STUDENT_DAILY_CALLS
+    ? Math.max(0, studentDailyCalls - chatDailyCalls)
+    : STUDY_DAILY_CALLS;
+  const studyDailyCalls = parsePositiveInt(process.env.STUDY_DAILY_CALLS, fallbackStudy);
+  const aiDailyLimit = parsePositiveInt(process.env.AI_DAILY_LIMIT, AI_DAILY_LIMIT);
+  return { studentDailyCalls, chatDailyCalls, studyDailyCalls, aiDailyLimit };
+}
+
+/**
+ * Validates that study share + chat share fit within STUDENT_DAILY_CALLS.
+ * Logs a warning at start if configured env values exceed total daily calls.
  */
 export function checkQuotaStartupConfig(): void {
-  const studentDaily = parseInt(process.env.STUDENT_DAILY_CALLS || '', 10) || STUDENT_DAILY_CALLS;
-  const chatDaily = parseInt(process.env.CHAT_DAILY_CALLS || '', 10) || CHAT_DAILY_CALLS;
-  const studyDaily = parseInt(process.env.STUDY_DAILY_CALLS || '', 10) || Math.max(0, studentDaily - chatDaily);
-  if (studyDaily + chatDaily !== studentDaily) {
+  const { studentDailyCalls, chatDailyCalls, studyDailyCalls } = getResolvedAiQuotaConfig();
+  if (studyDailyCalls + chatDailyCalls !== studentDailyCalls) {
     console.warn(
-      `[AI Quota Warning] Daily call shares do not match: study share (${studyDaily}) + chat share (${chatDaily}) != total (${studentDaily})`
+      `[AI Quota Warning] Daily call shares do not match: study share (${studyDailyCalls}) + chat share (${chatDailyCalls}) != total (${studentDailyCalls})`
     );
   }
 }
@@ -95,17 +115,17 @@ export async function checkStudentCallShare(
   message: string | null;
   code?: 'AI_CALL_LIMIT' | 'AI_ACTION_LIMIT';
 }> {
-  const studentDailyCalls = parseInt(process.env.STUDENT_DAILY_CALLS || '', 10) || STUDENT_DAILY_CALLS;
-  const chatDailyCalls = parseInt(process.env.CHAT_DAILY_CALLS || '', 10) || CHAT_DAILY_CALLS;
-  const studyDailyCalls = parseInt(process.env.STUDY_DAILY_CALLS || '', 10) || Math.max(0, studentDailyCalls - chatDailyCalls);
-  const aiDailyLimit = parseInt(process.env.AI_DAILY_LIMIT || '', 10) || AI_DAILY_LIMIT;
+  const { studentDailyCalls, studyDailyCalls, aiDailyLimit } = getResolvedAiQuotaConfig();
 
   const timezone = await getStudentTimezone(userId);
   const nextReset = getNextQuotaResetUtc();
   const resetTime = formatResetTimeInTimezone(nextReset, timezone);
 
   const studyCallsUsed = await getStudentStudyCallsToday(userId);
-  const callsRemaining = Math.max(0, studyDailyCalls - studyCallsUsed);
+  const totalCallsUsed = await getStudentCallsToday(userId);
+  const shareRemaining = Math.max(0, studyDailyCalls - studyCallsUsed);
+  const totalRemaining = Math.max(0, studentDailyCalls - totalCallsUsed);
+  const callsRemaining = Math.min(shareRemaining, totalRemaining);
 
   if (callsRemaining < callsNeeded) {
     const message = AI_COPY.formatCallShareLimit(callsRemaining, callsNeeded, resetTime);
@@ -161,18 +181,23 @@ export async function checkStudentChatShare(
   message: string | null;
   code?: 'AI_CHAT_LIMIT' | 'AI_ACTION_LIMIT';
 }> {
-  const chatDailyCalls = parseInt(process.env.CHAT_DAILY_CALLS || '', 10) || CHAT_DAILY_CALLS;
-  const aiDailyLimit = parseInt(process.env.AI_DAILY_LIMIT || '', 10) || AI_DAILY_LIMIT;
+  const { studentDailyCalls, chatDailyCalls, aiDailyLimit } = getResolvedAiQuotaConfig();
 
   const timezone = await getStudentTimezone(userId);
   const nextReset = getNextQuotaResetUtc();
   const resetTime = formatResetTimeInTimezone(nextReset, timezone);
 
   const chatCallsUsed = await getStudentChatCallsToday(userId);
-  const callsRemaining = Math.max(0, chatDailyCalls - chatCallsUsed);
+  const totalCallsUsed = await getStudentCallsToday(userId);
+  const chatShareRemaining = Math.max(0, chatDailyCalls - chatCallsUsed);
+  const totalRemaining = Math.max(0, studentDailyCalls - totalCallsUsed);
+  const callsRemaining = Math.min(chatShareRemaining, totalRemaining);
 
   if (callsRemaining < callsNeeded) {
-    const message = `You have used your ${chatDailyCalls} chat messages for today. They reset at ${resetTime}. Study packs still work.`;
+    const message =
+      chatShareRemaining >= callsNeeded && totalRemaining < callsNeeded
+        ? `You have used your ${studentDailyCalls} AI calls for today. They reset at ${resetTime}.`
+        : `You have used your ${chatDailyCalls} chat messages for today. They reset at ${resetTime}. Study packs still work.`;
     return {
       allowed: false,
       callsRemaining,

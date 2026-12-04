@@ -1,4 +1,4 @@
-import { GEMINI_RPM, GEMINI_RPD_SOFT } from '@smaran/shared';
+import { GEMINI_RPM, GEMINI_RPD_SOFT, parsePositiveInt } from '@smaran/shared';
 
 export interface RateLimiterClock {
   now(): number;
@@ -46,9 +46,10 @@ export class GeminiRateLimiter {
     return this.clock;
   }
 
+  // The real limit is Google's (gemini-3.5-flash-lite free tier: 15 RPM, 500 RPD);
+  // defaults stay at 12 RPM / 480 RPD for headroom, and raising these above the provider's own quota only produces errors.
   public getRPM(): number {
-    const envVal = parseInt(process.env.GEMINI_RPM || '', 10);
-    return !isNaN(envVal) && envVal > 0 ? envVal : GEMINI_RPM;
+    return parsePositiveInt(process.env.GEMINI_RPM, GEMINI_RPM);
   }
 
   public getRPDSoft(): number {
@@ -62,13 +63,11 @@ export class GeminiRateLimiter {
         // ignore parse error and fall back
       }
     }
-    const envVal = parseInt(process.env.GEMINI_RPD_SOFT || '', 10);
-    return !isNaN(envVal) && envVal > 0 ? envVal : GEMINI_RPD_SOFT;
+    return parsePositiveInt(process.env.GEMINI_RPD_SOFT, GEMINI_RPD_SOFT);
   }
 
   public getMaxParallel(): number {
-    const envVal = parseInt(process.env.AI_MAX_PARALLEL || '', 10);
-    return !isNaN(envVal) && envVal > 0 ? envVal : 2;
+    return parsePositiveInt(process.env.AI_MAX_PARALLEL, 2);
   }
 
   public setDailyCallsCount(count: number): void {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { pluralize } from '@smaran/shared';
+import { STUDENT_DAILY_CALLS, pluralize } from '@smaran/shared';
 import { useAiUsage, AiUsageData } from '../../lib/useAiUsage.js';
 import { TodayAiUsagePanel } from './TodayAiUsagePanel.js';
 import { MessageSquare, AlertTriangle } from 'lucide-react';
@@ -43,7 +43,7 @@ export const UsageNote: React.FC<UsageNoteProps> = ({
   } = useAiUsage(usageOverride);
 
   const activeUsage = usageOverride || usage;
-  const totalCalls = activeUsage?.student_daily_calls ?? 45;
+  const totalCalls = activeUsage?.student_daily_calls ?? STUDENT_DAILY_CALLS;
   const currentCallsRemaining = activeUsage?.student_calls_remaining ?? callsRemaining;
   const isLowTotalCalls = currentCallsRemaining <= Math.floor(totalCalls * 0.2);
 

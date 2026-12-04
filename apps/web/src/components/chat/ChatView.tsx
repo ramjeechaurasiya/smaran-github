@@ -276,6 +276,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const [isSending, setIsSending] = useState<boolean>(false);
   const [slowTimerActive, setSlowTimerActive] = useState<boolean>(false);
   const [failedCallError, setFailedCallError] = useState<string | null>(null);
+  const [failedErrorCode, setFailedErrorCode] = useState<string | null>(null);
+  const [failedResetTime, setFailedResetTime] = useState<string | null>(null);
   const [lastFailedQuestion, setLastFailedQuestion] = useState<string | null>(null);
   const [lastClientRequestId, setLastClientRequestId] = useState<string | null>(null);
 
@@ -529,6 +531,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
     setMessages([]);
     setNoNotesScope(false);
     setFailedCallError(null);
+    setFailedErrorCode(null);
+    setFailedResetTime(null);
     setLastFailedQuestion(null);
     setShowMobileChats(false);
     setTimeout(() => textareaRef.current?.focus(), 50);
@@ -694,6 +698,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
       setInput('');
     }
     setFailedCallError(null);
+    setFailedErrorCode(null);
+    setFailedResetTime(null);
     setLastFailedQuestion(null);
     setIsSending(true);
     setSlowTimerActive(false);
@@ -930,13 +936,34 @@ export const ChatView: React.FC<ChatViewProps> = ({
       return;
     }
 
-    // If polling did not yield an answer, show error card with "Try again"
+    // Refresh live usage immediately on quota/limit responses (no page reload required)
+    const errCode = requestError?.code || requestError?.data?.code || null;
+    const errResetTime = requestError?.data?.resets_at_time || requestError?.resets_at_time || null;
+    if (
+      requestError?.status === 429 ||
+      errCode === 'AI_CHAT_LIMIT' ||
+      errCode === 'AI_ACTION_LIMIT' ||
+      errCode === 'AI_DAILY_QUOTA_EXHAUSTED' ||
+      errCode === 'AI_RATE_LIMIT'
+    ) {
+      try {
+        const usage = await api.ai.getUsage();
+        if (usage) {
+          updateAiUsageDirect(usage);
+          notifyAiUsageUpdated();
+        }
+      } catch {}
+    }
+
+    // If polling did not yield an answer, show error card with Retry or Reset hint
     if (modeToSend !== 'alternate') {
       setMessages((prev) => prev.filter((m) => m.id !== tempStudentMsgId));
     }
     setLastFailedQuestion(questionText);
     const errMsg = requestError?.data?.message || requestError?.message || 'Could not get an answer. Try again.';
     setFailedCallError(errMsg);
+    setFailedErrorCode(errCode);
+    setFailedResetTime(errResetTime);
     setIsSending(false);
     setSlowTimerActive(false);
     setTimeout(() => textareaRef.current?.focus(), 100);
@@ -2037,29 +2064,47 @@ export const ChatView: React.FC<ChatViewProps> = ({
             )}
 
             {/* Failed Call Card */}
-            {failedCallError && (
-              <div
-                id="card-failed-call"
-                data-testid="card-failed-call"
-                className="p-3.5 rounded-[12px] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 flex items-center justify-between gap-3 text-xs text-red-800 dark:text-red-200"
-              >
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
-                  <span>{failedCallError}</span>
+            {failedCallError && (() => {
+              const isDailyLimitError =
+                failedErrorCode === 'AI_CHAT_LIMIT' ||
+                failedErrorCode === 'AI_ACTION_LIMIT' ||
+                failedErrorCode === 'AI_DAILY_QUOTA_EXHAUSTED';
+              const needsResetHint =
+                isDailyLimitError &&
+                !failedCallError.toLowerCase().includes('reset') &&
+                !failedCallError.toLowerCase().includes('come back');
+              const resetSuffix = needsResetHint
+                ? ` Come back after ${failedResetTime || resetsAtTime || 'midnight Pacific'}.`
+                : '';
+
+              return (
+                <div
+                  id="card-failed-call"
+                  data-testid="card-failed-call"
+                  role="alert"
+                  className="p-3.5 rounded-[12px] bg-[#FFF8FA] dark:bg-[#2E2325] border border-[#F2C7C7] dark:border-[#4A383C] flex items-center justify-between gap-3 text-xs text-[#171214] dark:text-[#F4E9EA]"
+                >
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-[#B42318] dark:text-[#F29A93]" />
+                    <span>
+                      {failedCallError}
+                      {resetSuffix}
+                    </span>
+                  </div>
+                  {!isDailyLimitError && lastFailedQuestion && (
+                    <button
+                      type="button"
+                      id="btn-retry-chat"
+                      data-testid="btn-retry-chat"
+                      onClick={handleRetryFailed}
+                      className="min-h-[44px] px-3.5 py-1.5 rounded-[8px] bg-[#B42318] hover:bg-[#911B12] text-[#FFFFFF] font-bold text-xs shrink-0 cursor-pointer inline-flex items-center"
+                    >
+                      Try again
+                    </button>
+                  )}
                 </div>
-                {lastFailedQuestion && (
-                  <button
-                    type="button"
-                    id="btn-retry-chat"
-                    data-testid="btn-retry-chat"
-                    onClick={handleRetryFailed}
-                    className="min-h-[44px] px-3.5 py-1.5 rounded-[8px] bg-red-600 hover:bg-red-700 text-white font-bold text-xs shrink-0 cursor-pointer inline-flex items-center"
-                  >
-                    Try again
-                  </button>
-                )}
-              </div>
-            )}
+              );
+            })()}
 
             <div ref={messagesEndRef} />
           </div>

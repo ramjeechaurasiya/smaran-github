@@ -1,14 +1,22 @@
 import { pool } from '../database/db.js';
 import {
-  MAX_CHAT_CONTEXT_CHARS,
   AI_DAILY_LIMIT,
+  CHAT_ALTERNATE_LIMIT,
+  CHAT_HISTORY_MESSAGES,
+  CHAT_MAX_OUTPUT_TOKENS,
+  CHAT_MAX_OUTPUT_TOKENS_EXPLAIN,
+  CHAT_MAX_OUTPUT_TOKENS_NUMERICAL,
+  CHAT_MAX_QUESTION_CHARS,
+  MAX_CHAT_CONTEXT_CHARS,
   getQuotaDayKey,
+  parsePositiveInt,
   pluralize,
   ScopeLine,
 } from '@smaran/shared';
 import { getAIProvider, AIProvider } from './ai/geminiProvider.js';
 import {
   checkStudentChatShare,
+  getResolvedAiQuotaConfig,
   getStudentActionsToday,
   getStudentChatCallsToday,
 } from './aiUsage.service.js';
@@ -119,11 +127,20 @@ function normalizeText(s: string): string {
 export function getChatGenerationConfig(mode?: string): Record<string, any> {
   let maxOutputTokens: number;
   if (mode === 'numerical') {
-    maxOutputTokens = parseInt(process.env.CHAT_MAX_OUTPUT_TOKENS_NUMERICAL || '3072', 10) || 3072;
+    maxOutputTokens = parsePositiveInt(
+      process.env.CHAT_MAX_OUTPUT_TOKENS_NUMERICAL,
+      CHAT_MAX_OUTPUT_TOKENS_NUMERICAL
+    );
   } else if (mode === 'explain' || mode === 'alternate') {
-    maxOutputTokens = parseInt(process.env.CHAT_MAX_OUTPUT_TOKENS_EXPLAIN || '3072', 10) || 3072;
+    maxOutputTokens = parsePositiveInt(
+      process.env.CHAT_MAX_OUTPUT_TOKENS_EXPLAIN,
+      CHAT_MAX_OUTPUT_TOKENS_EXPLAIN
+    );
   } else {
-    maxOutputTokens = parseInt(process.env.CHAT_MAX_OUTPUT_TOKENS || '1024', 10) || 1024;
+    maxOutputTokens = parsePositiveInt(
+      process.env.CHAT_MAX_OUTPUT_TOKENS,
+      CHAT_MAX_OUTPUT_TOKENS
+    );
   }
   const config: Record<string, any> = { maxOutputTokens };
   const thinkingLevel = process.env.CHAT_THINKING_LEVEL?.trim();
@@ -283,8 +300,12 @@ export async function executeChatAction(params: ChatActionParams): Promise<ChatA
     throw err;
   }
 
-  if (rawQuestion.length > 1000) {
-    const err: any = new Error('Question must be 1,000 characters or less');
+  const maxQuestionChars = parsePositiveInt(
+    process.env.CHAT_MAX_QUESTION_CHARS,
+    CHAT_MAX_QUESTION_CHARS
+  );
+  if (rawQuestion.length > maxQuestionChars) {
+    const err: any = new Error(`Question must be ${maxQuestionChars.toLocaleString('en-US')} characters or less`);
     err.status = 400;
     err.code = 'QUESTION_TOO_LONG';
     throw err;
@@ -369,7 +390,7 @@ export async function executeChatAction(params: ChatActionParams): Promise<ChatA
     throw err;
   }
 
-  const aiDailyLimit = parseInt(process.env.AI_DAILY_LIMIT || '', 10) || AI_DAILY_LIMIT;
+  const { aiDailyLimit } = getResolvedAiQuotaConfig();
   const actionsUsed = await getStudentActionsToday(userId);
   if (actionsUsed >= aiDailyLimit) {
     const err: any = new Error(
@@ -377,6 +398,7 @@ export async function executeChatAction(params: ChatActionParams): Promise<ChatA
     );
     err.status = 429;
     err.code = 'AI_ACTION_LIMIT';
+    err.resetTime = shareCheck.resetTime;
     throw err;
   }
 
@@ -721,8 +743,14 @@ ${question}
       [rootExplainId, userId]
     );
     const existingAlternates = parseInt(chainRes.rows[0]?.count || '0', 10);
-    if (existingAlternates >= 2) {
-      const err: any = new Error('You have reached the maximum of 2 alternate explanations.');
+    const alternateLimit = parsePositiveInt(
+      process.env.CHAT_ALTERNATE_LIMIT,
+      CHAT_ALTERNATE_LIMIT
+    );
+    if (existingAlternates >= alternateLimit) {
+      const err: any = new Error(
+        `You have reached the maximum of ${alternateLimit} alternate ${pluralize(alternateLimit, 'explanation', 'explanations')}.`
+      );
       err.status = 409;
       err.code = 'ALTERNATE_LIMIT';
       throw err;
@@ -1125,11 +1153,15 @@ ${question}
   // =========================================================================
 
   // 4. Follow-up context: use params.history if provided (e.g. in test suites)
-  // or read last 4 complete messages from the SAME thread
+  // or read recent complete messages from the SAME thread
+  const historyLimit = parsePositiveInt(
+    process.env.CHAT_HISTORY_MESSAGES,
+    CHAT_HISTORY_MESSAGES
+  );
   let recentHistory = '';
   if (params.history && Array.isArray(params.history) && params.history.length > 0) {
     recentHistory = params.history
-      .slice(-4)
+      .slice(-historyLimit)
       .map((m) => `${m.role === 'user' ? 'Student' : 'Assistant'}: ${m.content}`)
       .join('\n');
   } else if (threadId) {
@@ -1141,7 +1173,7 @@ ${question}
       [threadId, userId]
     );
     recentHistory = prevMessagesRes.rows
-      .slice(-4)
+      .slice(-historyLimit)
       .map((m) => {
         let ansStr = '';
         if (m.answer && typeof m.answer === 'object') {
@@ -1155,8 +1187,10 @@ ${question}
   }
 
   // 5. Build line map and continuous line numbers L1..LN
-  const maxContextChars =
-    parseInt(process.env.MAX_CHAT_CONTEXT_CHARS || '', 10) || MAX_CHAT_CONTEXT_CHARS;
+  const maxContextChars = parsePositiveInt(
+    process.env.MAX_CHAT_CONTEXT_CHARS,
+    MAX_CHAT_CONTEXT_CHARS
+  );
 
   const lineMap = new Map<number, ScopeLine>();
   const lines = scopeRes?.lines || [];

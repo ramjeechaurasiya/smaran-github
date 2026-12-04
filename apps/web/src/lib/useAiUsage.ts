@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { CHAT_DAILY_CALLS, OCR_DAILY_PAGES, STUDY_DAILY_CALLS } from '@smaran/shared';
 import { api } from './api.js';
 
 export interface AiUsageData {
@@ -163,21 +164,24 @@ export function useAiUsage(initialUsage?: AiUsageData | null): {
 
   const activeUsage = usage || initialUsage || cachedUsage;
 
-  const chatLimit = activeUsage?.chat_calls_limit ?? activeUsage?.chat_daily_calls ?? 10;
-  const chatRemaining = activeUsage?.chat_calls_remaining ?? 10;
+  const chatLimit = activeUsage?.chat_calls_limit ?? activeUsage?.chat_daily_calls ?? CHAT_DAILY_CALLS;
+  const chatRemaining = activeUsage?.chat_calls_remaining ?? chatLimit;
   const isZeroChat = chatRemaining === 0;
   const isLowChat = chatRemaining <= Math.floor(chatLimit * 0.2);
 
-  const callsLimit = activeUsage?.student_daily_calls
-    ? (activeUsage.student_daily_calls - chatLimit)
-    : 35;
-  const callsRemaining = activeUsage?.calls_remaining ?? (activeUsage?.study_calls_remaining ?? 35);
+  const callsLimit =
+    activeUsage?.study_daily_calls ??
+    (activeUsage?.student_daily_calls !== undefined
+      ? Math.max(0, activeUsage.student_daily_calls - chatLimit)
+      : STUDY_DAILY_CALLS);
+  const callsRemaining =
+    activeUsage?.calls_remaining ?? activeUsage?.study_calls_remaining ?? callsLimit;
   const isZeroCalls = callsRemaining === 0;
   const isLowCalls = callsRemaining <= Math.floor(callsLimit * 0.2);
 
-  const pagesRemaining = activeUsage?.ocr_pages_remaining ?? 60;
-  const pagesLimit = activeUsage?.ocr_pages_limit ?? 60;
-  const resetsAtTime = activeUsage?.resets_at_time || '';
+  const pagesLimit = activeUsage?.ocr_pages_limit ?? OCR_DAILY_PAGES;
+  const pagesRemaining = activeUsage?.ocr_pages_remaining ?? pagesLimit;
+  const resetsAtTime = activeUsage?.resets_at_time || 'midnight Pacific';
 
   return {
     usage: activeUsage,
