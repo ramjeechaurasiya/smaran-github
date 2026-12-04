@@ -64,7 +64,7 @@ export const TEST_HOOK_DETAILS: Record<string, TestHookMetadata> = {
     files: ['apps/api/src/routes/auth.routes.ts'],
     routes: ['GET /api/auth/capacity', 'POST /api/auth/signup', 'POST /api/auth/verify-otp'],
     description: 'Overrides maximum student cap setting for testing capacity',
-    productionOutcome: 'Ignored (server uses MAX_STUDENTS env or default 10)',
+    productionOutcome: 'Ignored (server uses MAX_STUDENT_ACCOUNTS env or default 6)',
     developmentOutcome: 'Overrides capacity limit when loopback + token provided',
   },
   [TEST_HOOK_HEADERS.BYPASS_CAPACITY]: {

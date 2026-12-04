@@ -112,7 +112,7 @@ export function createServer() {
   const configuredChatModel = process.env.CHAT_MODEL?.trim();
   if (configuredChatModel) {
     console.warn(
-      `CHAT_MODEL=${configuredChatModel} has its own free limits; make sure they cover MAX_STUDENTS x CHAT_DAILY_CALLS`
+      `CHAT_MODEL=${configuredChatModel} has its own free limits; make sure they cover MAX_STUDENT_ACCOUNTS x CHAT_DAILY_CALLS`
     );
   }
 

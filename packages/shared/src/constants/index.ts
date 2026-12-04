@@ -112,11 +112,18 @@ export function normalizeAlarmSound(sound?: string | null): AlarmSoundId {
 }
 
 export const AI_DAILY_LIMIT = 30; // 30 actions (AGENTS.md)
-export const MAX_STUDENTS = 10; // Maximum allowed students (AGENTS.md)
+export const MAX_STUDENT_ACCOUNTS = 6; // Maximum active, non-admin, verified student accounts allowed
+export const MAX_STUDENTS = 10; // Legacy maximum allowed students constant (superseded by MAX_STUDENT_ACCOUNTS)
 export const STUDENT_DAILY_CALLS = 45; // Real Gemini calls per student per day (35 study+OCR, 10 chat)
 export const CHAT_DAILY_CALLS = 10; // Real Gemini attempts per student per day for chat-type actions
 export const STUDY_DAILY_CALLS = 35; // Real Gemini calls per student per day for study packs and OCR (STUDENT_DAILY_CALLS - CHAT_DAILY_CALLS)
 export const MAX_CHAT_CONTEXT_CHARS = 24000; // Trimmed context for chat-type actions
+export const CHAT_ALTERNATE_LIMIT = 2; // Maximum alternate explanations per explain chain
+export const CHAT_HISTORY_MESSAGES = 4; // Number of recent thread messages passed as chat history
+export const CHAT_MAX_QUESTION_CHARS = 1000; // Maximum length of a student chat question
+export const CHAT_MAX_OUTPUT_TOKENS = 1024; // Notes mode max output tokens
+export const CHAT_MAX_OUTPUT_TOKENS_EXPLAIN = 3072; // Explain/alternate mode max output tokens
+export const CHAT_MAX_OUTPUT_TOKENS_NUMERICAL = 3072; // Numerical mode max output tokens
 export const OCR_MAX_PAGES_PER_FILE = 6; // Maximum scanned pages/photos per upload needing Gemini
 
 // Phase 4 OCR Constants (docs/phase4/notes-spec.md)
@@ -264,10 +271,25 @@ export function assertSafeTestEmail(email?: string | null): void {
 
 export const PROFILE_COMPLETION_XP = 50;
 
+/**
+ * Parses an optional environment-style string into a strict positive integer.
+ * Returns the fallback when unset, empty, or not a valid positive base-10 integer.
+ */
+export function parsePositiveInt(raw: string | undefined, fallback: number): number {
+  if (raw === undefined || raw === '') {
+    return fallback;
+  }
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return fallback;
+  }
+  const parsed = Number(trimmed);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
 export * from './testHooks.js';
 export * from './figures.js';
 export * from './leitner.js';
 export * from './heatmap.js';
-export * from './leitner.js';
 
 

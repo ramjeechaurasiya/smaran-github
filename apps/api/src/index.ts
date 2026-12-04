@@ -24,7 +24,12 @@ import { assertTurnstileConfigAllowed } from './middleware/turnstile.middleware.
 import { checkPendingMigrations } from './database/migrate.js';
 import { cleanStaleOcrJobs } from './services/ocr.service.js';
 import { startDueJobsScheduler, cleanStaleRuns } from './services/jobs.service.js';
-import { STUDENT_DAILY_CALLS, MAX_STUDENTS, GEMINI_RPD_SOFT } from '@smaran/shared';
+import {
+  GEMINI_RPD_SOFT,
+  MAX_STUDENT_ACCOUNTS,
+  STUDENT_DAILY_CALLS,
+  parsePositiveInt,
+} from '@smaran/shared';
 
 // Startup configuration validation (fails fast on invalid production env, checks limits & secrets)
 assertValidStartupConfig();
@@ -36,12 +41,12 @@ assertMockAllowed();
 assertTurnstileConfigAllowed();
 
 // Log warning if per-student call shares can exceed soft RPD limit
-const studentDailyCalls = parseInt(process.env.STUDENT_DAILY_CALLS || '', 10) || STUDENT_DAILY_CALLS;
-const maxStudents = parseInt(process.env.MAX_STUDENTS || '', 10) || MAX_STUDENTS;
-const rpdSoft = parseInt(process.env.GEMINI_RPD_SOFT || '', 10) || GEMINI_RPD_SOFT;
-if (studentDailyCalls * maxStudents > rpdSoft) {
+const studentDailyCalls = parsePositiveInt(process.env.STUDENT_DAILY_CALLS, STUDENT_DAILY_CALLS);
+const maxStudentAccounts = parsePositiveInt(process.env.MAX_STUDENT_ACCOUNTS, MAX_STUDENT_ACCOUNTS);
+const rpdSoft = parsePositiveInt(process.env.GEMINI_RPD_SOFT, GEMINI_RPD_SOFT);
+if (studentDailyCalls * maxStudentAccounts > rpdSoft) {
   console.warn(
-    `[Quota Warning] STUDENT_DAILY_CALLS (${studentDailyCalls}) * MAX_STUDENTS (${maxStudents}) = ${studentDailyCalls * maxStudents} exceeds GEMINI_RPD_SOFT (${rpdSoft})!`
+    `[Quota Warning] STUDENT_DAILY_CALLS (${studentDailyCalls}) * MAX_STUDENT_ACCOUNTS (${maxStudentAccounts}) = ${studentDailyCalls * maxStudentAccounts} exceeds GEMINI_RPD_SOFT (${rpdSoft})!`
   );
 }
 
@@ -49,7 +54,7 @@ if (studentDailyCalls * maxStudents > rpdSoft) {
 const configuredChatModel = process.env.CHAT_MODEL?.trim();
 if (configuredChatModel) {
   console.warn(
-    `CHAT_MODEL=${configuredChatModel} has its own free limits; make sure they cover MAX_STUDENTS x CHAT_DAILY_CALLS`
+    `CHAT_MODEL=${configuredChatModel} has its own free limits; make sure they cover MAX_STUDENT_ACCOUNTS x CHAT_DAILY_CALLS`
   );
 }
 
