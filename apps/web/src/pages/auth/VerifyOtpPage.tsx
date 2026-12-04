@@ -16,6 +16,7 @@ export const VerifyOtpPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [capacityReached, setCapacityReached] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export const VerifyOtpPage: React.FC = () => {
     }
 
     setError(null);
+    setCapacityReached(false);
     setLoading(true);
 
     try {
@@ -53,7 +55,14 @@ export const VerifyOtpPage: React.FC = () => {
         navigate(sanitizeRedirectPath(res.redirect, '/onboarding/exam'));
       }, 1200);
     } catch (err: any) {
-      setError(err.message || 'Verification failed. Please try again.');
+      const msg = err.message || 'Verification failed. Please try again.';
+      const isCap =
+        err.code === 'CAPACITY_REACHED' ||
+        err.data?.code === 'CAPACITY_REACHED' ||
+        Boolean(err.data?.full) ||
+        msg.toLowerCase().includes('full right now');
+      setCapacityReached(isCap);
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -88,10 +97,22 @@ export const VerifyOtpPage: React.FC = () => {
         {error && (
           <div
             role="alert"
-            data-testid="auth-error"
-            className="p-3 rounded-lg bg-error/10 border border-error/30 text-error text-xs font-medium animate-fadeIn"
+            data-testid={capacityReached ? 'state-smaran-full' : 'auth-error'}
+            className="p-3.5 rounded-lg bg-[#FFF8FA] dark:bg-[#2E2325] border border-[#F2C7C7] dark:border-[#4A383C] text-[#171214] dark:text-[#F4E9EA] text-xs font-medium animate-fadeIn flex flex-col gap-2"
           >
-            {error}
+            <span className={capacityReached ? 'text-[#171214] dark:text-[#F4E9EA]' : 'text-[#B42318] dark:text-[#F29A93]'}>
+              {error}
+            </span>
+            {capacityReached && (
+              <div>
+                <Link
+                  to="/auth/login"
+                  className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-[#171214] text-[#FFFFFF] dark:bg-[#FFB7C5] dark:text-[#171214] text-xs font-bold min-h-[44px]"
+                >
+                  Existing student? Log in &rarr;
+                </Link>
+              </div>
+            )}
           </div>
         )}
 

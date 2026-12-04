@@ -27,8 +27,10 @@ export const SignupPage: React.FC = () => {
 
   React.useEffect(() => {
     api.auth.checkCapacity().then((res) => {
-      if (res.full && res.message) {
-        setCapacityError(res.message);
+      if (res.full) {
+        setCapacityError(
+          res.message || 'Smaran is in a small private trial and is full right now. Please try again later.'
+        );
       }
     }).catch(() => {});
 
@@ -98,7 +100,14 @@ export const SignupPage: React.FC = () => {
       navigate(`/auth/verify-otp?email=${encodeURIComponent(email.trim().toLowerCase())}`);
     } catch (err: any) {
       const msg = err.message || 'Failed to create account';
-      if (err.code === 'CAPACITY_REACHED' || err.data?.full || msg.includes('Smaran is full')) {
+      const lowerMsg = msg.toLowerCase();
+      if (
+        err.code === 'CAPACITY_REACHED' ||
+        err.data?.code === 'CAPACITY_REACHED' ||
+        err.data?.full ||
+        lowerMsg.includes('smaran is full') ||
+        lowerMsg.includes('full right now')
+      ) {
         setCapacityError(msg);
       } else if (msg.includes('breach') || msg.includes('appeared in data breaches')) {
         setBreachedError('This password has appeared in data breaches before');
@@ -124,20 +133,24 @@ export const SignupPage: React.FC = () => {
           <div
             id="state-smaran-full"
             data-testid="state-smaran-full"
-            className="p-4 rounded-xl bg-[#FFF0F4] dark:bg-[#3D2028] border border-[#FFB7C5] dark:border-[#7A3648] text-[#7B3F57] dark:text-[#FFB7C5] flex flex-col gap-2.5 animate-fadeIn"
+            role="alert"
+            className="p-4 rounded-xl bg-[#FFF8FA] dark:bg-[#2E2325] border border-[#F2C7C7] dark:border-[#4A383C] text-[#171214] dark:text-[#F4E9EA] flex flex-col gap-2.5 animate-fadeIn"
           >
-            <div className="flex items-center gap-2 font-bold text-sm">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-[#7B3F57] dark:text-[#FFB7C5]" />
-              <span>Registration full</span>
+            <div className="flex items-center gap-2 font-bold text-sm text-[#171214] dark:text-[#F4E9EA]">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[#B42318] dark:text-[#FFB7C5]" />
+              <span>Private trial full</span>
             </div>
-            <p id="text-capacity-full-message" className="text-xs leading-relaxed font-medium">
+            <p
+              id="text-capacity-full-message"
+              className="text-xs leading-relaxed font-medium text-[#6B5A5C] dark:text-[#C9B7B9]"
+            >
               {capacityError}
             </p>
             <div className="pt-1">
               <Link
                 to="/auth/login"
                 id="link-capacity-login"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#7B3F57] text-white text-xs font-bold hover:bg-[#683348] transition-colors min-h-[44px] min-w-[44px]"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#171214] text-[#FFFFFF] hover:bg-[#241B1D] dark:bg-[#FFB7C5] dark:text-[#171214] dark:hover:bg-[#F2C7C7] text-xs font-bold transition-colors min-h-[44px] min-w-[44px]"
               >
                 <span>Existing student? Log in &rarr;</span>
               </Link>

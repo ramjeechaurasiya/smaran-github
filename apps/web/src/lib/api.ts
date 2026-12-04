@@ -181,8 +181,8 @@ export const api = {
     checkCapacity: () =>
       request<{
         full: boolean;
-        current: number;
-        max: number;
+        current?: number;
+        max?: number;
         message: string | null;
       }>('/api/auth/capacity'),
 

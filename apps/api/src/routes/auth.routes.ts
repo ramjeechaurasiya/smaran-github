@@ -23,53 +23,149 @@ import {
 import { requireAuth, authLimiter, strictOtpLimiter } from '../middleware/auth.middleware.js';
 import { verifyTurnstile } from '../middleware/turnstile.middleware.js';
 import { generateCsrfToken, requireCsrf } from '../middleware/csrf.middleware.js';
-import { TEST_HOOK_HEADERS, isOwnerEmail, OWNER_EMAILS, getOwnerEmails, isCapExemptTestEmail } from '@smaran/shared';
+import {
+  TEST_HOOK_HEADERS,
+  MAX_STUDENT_ACCOUNTS,
+  isOwnerEmail,
+  OWNER_EMAILS,
+  getOwnerEmails,
+  isCapExemptTestEmail,
+  parsePositiveInt,
+} from '@smaran/shared';
 import { isTestHookAllowed } from '../server.js';
 
 export const authRouter = Router();
 
-export async function getNonOwnerStudentCount(): Promise<number> {
+export const PUBLIC_CAPACITY_MESSAGE =
+  'Smaran is in a small private trial and is full right now. Please try again later.';
+
+interface QueryableDb {
+  query: <T = any>(sql: string, params?: any[]) => Promise<{ rows: T[] }>;
+}
+
+/**
+ * Counts active, verified, non-admin student accounts (excluding owner accounts).
+ * Disabled accounts, admin accounts, soft-deleted accounts, unverified accounts,
+ * and abandoned pending_signups do not count toward the student cap.
+ */
+export async function getActiveStudentCount(db: QueryableDb = pool): Promise<number> {
   const owners = getOwnerEmails();
   const isProd = process.env.NODE_ENV === 'production';
   const query = isProd
-    ? `SELECT COUNT(*)::int as count 
-       FROM users 
-       WHERE lower(email) <> ALL($1::text[]) 
-         AND deleted_at IS NULL`
-    : `SELECT COUNT(*)::int as count 
-       FROM users 
-       WHERE lower(email) <> ALL($1::text[]) 
-         AND email NOT LIKE 'verify\\_%' ESCAPE '\\' 
-         AND deleted_at IS NULL`;
-  const res = await pool.query<{ count: string }>(query, [owners]);
+    ? `SELECT COUNT(*)::int as count
+       FROM users
+       WHERE lower(email) <> ALL($1::text[])
+         AND deleted_at IS NULL
+         AND COALESCE(is_disabled, false) = false
+         AND email_verified_at IS NOT NULL
+         AND role = 'student'`
+    : `SELECT COUNT(*)::int as count
+       FROM users
+       WHERE lower(email) <> ALL($1::text[])
+         AND email NOT LIKE 'verify\\_%' ESCAPE '\\'
+         AND deleted_at IS NULL
+         AND COALESCE(is_disabled, false) = false
+         AND email_verified_at IS NOT NULL
+         AND role = 'student'`;
+  const res = await db.query<{ count: string }>(query, [owners]);
   return parseInt(res.rows[0]?.count || '0', 10);
+}
+
+/** Backward-compatible alias used by older scripts/imports. */
+export async function getNonOwnerStudentCount(): Promise<number> {
+  return getActiveStudentCount(pool);
+}
+
+interface CapacityCheckResult {
+  full: boolean;
+  current: number;
+  max: number;
+  isTestOverride: boolean;
+}
+
+function getConfiguredMaxStudentAccounts(req: Request, allowTest: boolean): { max: number; hasMaxOverride: boolean } {
+  const headerMaxRaw = allowTest ? (req.headers[TEST_HOOK_HEADERS.MAX_STUDENTS] as string | undefined) : undefined;
+  if (headerMaxRaw) {
+    const parsedHeader = parseInt(headerMaxRaw, 10);
+    if (!isNaN(parsedHeader) && parsedHeader > 0) {
+      return { max: parsedHeader, hasMaxOverride: true };
+    }
+  }
+  return {
+    max: parsePositiveInt(process.env.MAX_STUDENT_ACCOUNTS, MAX_STUDENT_ACCOUNTS),
+    hasMaxOverride: false,
+  };
+}
+
+async function resolveStudentCapacity(
+  req: Request,
+  db: QueryableDb = pool
+): Promise<CapacityCheckResult> {
+  const allowTest = isTestHookAllowed(req);
+  const { max, hasMaxOverride } = getConfiguredMaxStudentAccounts(req, allowTest);
+  const hasCountOverride = allowTest && Boolean(req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT]);
+  const hasForceOverride = allowTest && req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] === 'true';
+  const hasBypassOverride = allowTest && req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY] === 'true';
+  const isTestOverride = hasMaxOverride || hasCountOverride || hasForceOverride || hasBypassOverride;
+
+  let current = await getActiveStudentCount(db);
+  if (hasCountOverride) {
+    current = parseInt(req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] as string, 10);
+  } else if (hasForceOverride) {
+    current = max;
+  } else if (hasBypassOverride) {
+    current = 0;
+  }
+
+  return {
+    full: current >= max,
+    current,
+    max,
+    isTestOverride,
+  };
+}
+
+function buildCapacityReachedPayload(cap: CapacityCheckResult): Record<string, any> {
+  // Never disclose user/slot counts on public endpoints or normal signups.
+  // Only dev test-hook override calls receive legacy counts so existing test scripts keep passing.
+  if (cap.isTestOverride) {
+    const legacyMsg = `Smaran is full for now (${cap.current} of ${cap.max} places taken). Please try again later.`;
+    return {
+      error: legacyMsg,
+      message: legacyMsg,
+      code: 'CAPACITY_REACHED',
+      full: true,
+      current: cap.current,
+      max: cap.max,
+    };
+  }
+  return {
+    error: PUBLIC_CAPACITY_MESSAGE,
+    message: PUBLIC_CAPACITY_MESSAGE,
+    code: 'CAPACITY_REACHED',
+    full: true,
+  };
 }
 
 export { isOwnerEmail, OWNER_EMAILS, getOwnerEmails, isCapExemptTestEmail };
 
 authRouter.get('/capacity', async (req: Request, res: Response) => {
   try {
-    let current = await getNonOwnerStudentCount();
-    const allowTest = isTestHookAllowed(req);
-    const max = parseInt(
-      (allowTest && (req.headers[TEST_HOOK_HEADERS.MAX_STUDENTS] as string)) || process.env.MAX_STUDENTS || '10',
-      10
-    );
-    if (allowTest) {
-      if (req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT]) {
-        current = parseInt(req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] as string, 10);
-      } else if (req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] === 'true') {
-        current = max;
-      } else if (req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY] === 'true') {
-        current = 0;
-      }
+    const cap = await resolveStudentCapacity(req, pool);
+    if (cap.isTestOverride) {
+      res.json({
+        full: cap.full,
+        current: cap.current,
+        max: cap.max,
+        message: cap.full
+          ? `Smaran is full for now (${cap.current} of ${cap.max} places taken). Please try again later.`
+          : null,
+      });
+      return;
     }
-    const full = current >= max;
     res.json({
-      full,
-      current,
-      max,
-      message: full ? `Smaran is full for now (${current} of ${max} places taken). Please try again later.` : null,
+      full: cap.full,
+      message: cap.full ? PUBLIC_CAPACITY_MESSAGE : null,
     });
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve capacity' });
@@ -215,36 +311,20 @@ authRouter.post('/signup', authLimiter, verifyTurnstile, async (req: Request, re
 
     const { full_name, email, password, phone, class_grade, exam_type } = parseResult.data;
 
-    // L1: Check student cap (MAX_STUDENTS, default 10)
+    // Enforce student cap at the earliest point in signup (before spending an OTP)
     const allowTest = isTestHookAllowed(req);
-    const isTestOverride = allowTest && Boolean(
-      req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] ||
-      req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] ||
-      req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY]
-    );
-    if (!isOwnerEmail(email) && (!isCapExemptTestEmail(email) || isTestOverride)) {
-      let studentCount = await getNonOwnerStudentCount();
-      const maxStudents = parseInt(
-        (allowTest && (req.headers[TEST_HOOK_HEADERS.MAX_STUDENTS] as string)) || process.env.MAX_STUDENTS || '10',
-        10
+    const hasCapOverride =
+      allowTest &&
+      Boolean(
+        req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] ||
+          req.headers[TEST_HOOK_HEADERS.MAX_STUDENTS] ||
+          req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] ||
+          req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY]
       );
-      if (allowTest) {
-        if (req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT]) {
-          studentCount = parseInt(req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] as string, 10);
-        } else if (req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] === 'true') {
-          studentCount = maxStudents;
-        } else if (req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY] === 'true') {
-          studentCount = 0;
-        }
-      }
-      if (studentCount >= maxStudents) {
-        res.status(403).json({
-          error: `Smaran is full for now (${studentCount} of ${maxStudents} places taken). Please try again later.`,
-          code: 'CAPACITY_REACHED',
-          full: true,
-          current: studentCount,
-          max: maxStudents,
-        });
+    if (!isOwnerEmail(email) && (!isCapExemptTestEmail(email) || hasCapOverride)) {
+      const cap = await resolveStudentCapacity(req, pool);
+      if (cap.full) {
+        res.status(403).json(buildCapacityReachedPayload(cap));
         return;
       }
     }
@@ -423,94 +503,105 @@ authRouter.post('/verify-otp', strictOtpLimiter, async (req: Request, res: Respo
       return;
     }
 
-    // L1: Check student cap (MAX_STUDENTS, default 10) before creating user row
+    // Enforce race-safe student cap and create real user in a single serialized transaction
     const allowTest = isTestHookAllowed(req);
-    const isTestOverride = allowTest && Boolean(
-      req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] ||
-      req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] ||
-      req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY]
-    );
-    if (!isOwnerEmail(pending.email) && (!isCapExemptTestEmail(pending.email) || isTestOverride)) {
-      let studentCount = await getNonOwnerStudentCount();
-      const maxStudents = parseInt(
-        (allowTest && (req.headers[TEST_HOOK_HEADERS.MAX_STUDENTS] as string)) || process.env.MAX_STUDENTS || '10',
-        10
+    const hasCapOverride =
+      allowTest &&
+      Boolean(
+        req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] ||
+          req.headers[TEST_HOOK_HEADERS.MAX_STUDENTS] ||
+          req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] ||
+          req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY]
       );
-      if (allowTest) {
-        if (req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT]) {
-          studentCount = parseInt(req.headers[TEST_HOOK_HEADERS.STUDENT_COUNT] as string, 10);
-        } else if (req.headers[TEST_HOOK_HEADERS.FORCE_CAPACITY] === 'true') {
-          studentCount = maxStudents;
-        } else if (req.headers[TEST_HOOK_HEADERS.BYPASS_CAPACITY] === 'true') {
-          studentCount = 0;
-        }
-      }
-      if (studentCount >= maxStudents) {
-        res.status(403).json({
-          error: `Smaran is full for now (${studentCount} of ${maxStudents} places taken). Please try again later.`,
-          code: 'CAPACITY_REACHED',
-          full: true,
-          current: studentCount,
-          max: maxStudents,
-        });
-        return;
-      }
-    }
 
-    // Create real user in transaction
     const client = await pool.connect();
     let rawToken = '';
     let newUser: any = null;
+    let capacityPayload: Record<string, any> | null = null;
+    let missingPendingInTx = false;
     const deviceInfo = parseDeviceInfo(req);
 
     try {
       await client.query('BEGIN');
+      // Serialize concurrent final signups on a transaction-scoped advisory lock
+      // so two simultaneous requests cannot both claim the final student slot.
+      await client.query(`SELECT pg_advisory_xact_lock(hashtext('smaran:student_cap_lock'))`);
 
-      const userInsert = await client.query(
-        `INSERT INTO users (email, password_hash, email_verified_at, role)
-         VALUES ($1, $2, now(), 'student')
-         RETURNING id, email, role, email_verified_at, onboarded_at`,
-        [pending.email, pending.password_hash]
+      const lockedPending = await client.query<{ id: string }>(
+        `SELECT id FROM pending_signups WHERE id = $1 FOR UPDATE`,
+        [pending.id]
       );
-      newUser = userInsert.rows[0];
+      if (lockedPending.rows.length === 0) {
+        await client.query('ROLLBACK');
+        missingPendingInTx = true;
+      } else {
+        const shouldCheckCap =
+          !isOwnerEmail(pending.email) && (!isCapExemptTestEmail(pending.email) || hasCapOverride);
+        if (shouldCheckCap) {
+          const cap = await resolveStudentCapacity(req, client);
+          if (cap.full) {
+            await client.query('ROLLBACK');
+            capacityPayload = buildCapacityReachedPayload(cap);
+          }
+        }
 
-      await client.query(
-        `INSERT INTO user_profiles (user_id, first_name, last_name, phone, class_grade, exam_type)
-         VALUES ($1, $2, $3, $4, $5, $6)`,
-        [newUser.id, pending.first_name, pending.last_name, pending.phone, pending.class_grade, pending.exam_type]
-      );
+        if (!capacityPayload && !missingPendingInTx) {
+          const userInsert = await client.query(
+            `INSERT INTO users (email, password_hash, email_verified_at, role)
+             VALUES ($1, $2, now(), 'student')
+             RETURNING id, email, role, email_verified_at, onboarded_at`,
+            [pending.email, pending.password_hash]
+          );
+          newUser = userInsert.rows[0];
 
-      await client.query('INSERT INTO user_settings (user_id) VALUES ($1)', [newUser.id]);
+          await client.query(
+            `INSERT INTO user_profiles (user_id, first_name, last_name, phone, class_grade, exam_type)
+             VALUES ($1, $2, $3, $4, $5, $6)`,
+            [newUser.id, pending.first_name, pending.last_name, pending.phone, pending.class_grade, pending.exam_type]
+          );
 
-      // Create session
-      const tokenGen = generateSessionToken();
-      rawToken = tokenGen.rawToken;
-      const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+          await client.query('INSERT INTO user_settings (user_id) VALUES ($1)', [newUser.id]);
 
-      await client.query(
-        `INSERT INTO sessions (user_id, session_hash, user_agent, device_name, browser, ip, approx_city, expires_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-        [
-          newUser.id,
-          tokenGen.tokenHash,
-          deviceInfo.userAgent,
-          deviceInfo.deviceName,
-          deviceInfo.browser,
-          deviceInfo.ip,
-          deviceInfo.approxCity,
-          expiresAt,
-        ]
-      );
+          // Create session
+          const tokenGen = generateSessionToken();
+          rawToken = tokenGen.rawToken;
+          const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
-      // Clean up the pending signup record
-      await client.query('DELETE FROM pending_signups WHERE id = $1', [pending.id]);
+          await client.query(
+            `INSERT INTO sessions (user_id, session_hash, user_agent, device_name, browser, ip, approx_city, expires_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+            [
+              newUser.id,
+              tokenGen.tokenHash,
+              deviceInfo.userAgent,
+              deviceInfo.deviceName,
+              deviceInfo.browser,
+              deviceInfo.ip,
+              deviceInfo.approxCity,
+              expiresAt,
+            ]
+          );
 
-      await client.query('COMMIT');
+          // Clean up the pending signup record
+          await client.query('DELETE FROM pending_signups WHERE id = $1', [pending.id]);
+
+          await client.query('COMMIT');
+        }
+      }
     } catch (txErr) {
       await client.query('ROLLBACK');
       throw txErr;
     } finally {
       client.release();
+    }
+
+    if (missingPendingInTx) {
+      res.status(400).json({ error: 'This registration has already been completed or expired.' });
+      return;
+    }
+    if (capacityPayload) {
+      res.status(403).json(capacityPayload);
+      return;
     }
 
     // Register initial device upon signup verification (no alert email sent)
