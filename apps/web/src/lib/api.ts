@@ -193,6 +193,7 @@ export const api = {
       phone?: string;
       class_grade?: string;
       exam_type?: string;
+      'cf-turnstile-response'?: string;
     }) =>
       request<{ success: boolean; email: string; message: string }>('/api/auth/signup', {
         method: 'POST',
@@ -215,7 +216,7 @@ export const api = {
         body: JSON.stringify(data),
       }),
 
-    login: async (data: { email: string; password: string }) => {
+    login: async (data: { email: string; password: string; 'cf-turnstile-response'?: string }) => {
       clearCsrfToken();
       const res = await request<{
         success?: boolean;
@@ -240,13 +241,13 @@ export const api = {
         body: JSON.stringify(data),
       }),
 
-    forgotPassword: (data: { email: string }) =>
+    forgotPassword: (data: { email: string; 'cf-turnstile-response'?: string }) =>
       request<{ success: boolean; message: string }>('/api/auth/forgot-password', {
         method: 'POST',
         body: JSON.stringify(data),
       }),
 
-    resetPassword: (data: { token: string; new_password: string }) =>
+    resetPassword: (data: { token: string; new_password: string; 'cf-turnstile-response'?: string }) =>
       request<{ success: boolean; message: string }>('/api/auth/reset-password', {
         method: 'POST',
         body: JSON.stringify(data),

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { AuthLayout } from '../../components/auth/AuthLayout.js';
+import { TurnstileWidget, TURNSTILE_LOAD_ERROR, TURNSTILE_REQUIRED_ERROR, clearTurnstileError, useTurnstile } from '../../components/auth/TurnstileWidget.js';
 import { PasswordInput, Button } from '../../components/ui/index.js';
 import { api } from '../../lib/api.js';
 
@@ -16,6 +17,7 @@ export const ResetPasswordPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [breachedError, setBreachedError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const turnstile = useTurnstile();
 
   const passwordMismatch = confirmPassword.length > 0 && password !== confirmPassword;
 
@@ -33,6 +35,10 @@ export const ResetPasswordPage: React.FC = () => {
       setError('Passwords do not match');
       return;
     }
+    if (!turnstile.canSubmit) {
+      setError(TURNSTILE_REQUIRED_ERROR);
+      return;
+    }
 
     setError(null);
     setBreachedError(null);
@@ -42,6 +48,7 @@ export const ResetPasswordPage: React.FC = () => {
       const res = await api.auth.resetPassword({
         token,
         new_password: password,
+        ...turnstile.tokenPayload,
       });
 
       setSuccess(res.message || 'Password updated! Redirecting to login...');
@@ -55,6 +62,7 @@ export const ResetPasswordPage: React.FC = () => {
       } else {
         setError(msg);
       }
+      turnstile.reset();
     } finally {
       setLoading(false);
     }
@@ -135,12 +143,21 @@ export const ResetPasswordPage: React.FC = () => {
               </p>
             </div>
 
+            <TurnstileWidget
+              onToken={(tok) => {
+                turnstile.setToken(tok);
+                if (tok) setError(clearTurnstileError);
+              }}
+              onError={() => setError(TURNSTILE_LOAD_ERROR)}
+              resetSignal={turnstile.resetSignal}
+            />
+
             <Button
               type="submit"
               variant="primary"
               size="lg"
               isLoading={loading}
-              disabled={Boolean(success)}
+              disabled={Boolean(success) || !turnstile.canSubmit}
               className="w-full mt-2"
             >
               {loading ? 'Setting password…' : 'Set new password'}

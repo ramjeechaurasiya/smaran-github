@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../../components/auth/AuthLayout.js';
 import { GoogleButton } from '../../components/auth/GoogleButton.js';
+import { TurnstileWidget, TURNSTILE_LOAD_ERROR, TURNSTILE_REQUIRED_ERROR, clearTurnstileError, useTurnstile } from '../../components/auth/TurnstileWidget.js';
 import { Input, PasswordInput, Button, Checkbox } from '../../components/ui/index.js';
 import { api } from '../../lib/api.js';
 import { sanitizeRedirectPath } from '../../lib/safeRedirect.js';
@@ -15,6 +16,7 @@ export const LoginPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [showSignupPrompt, setShowSignupPrompt] = useState(false);
   const [isGoogleEnabled, setIsGoogleEnabled] = useState(false);
+  const turnstile = useTurnstile();
 
   useEffect(() => {
     api.auth.getGoogleStatus().then((res) => {
@@ -31,12 +33,17 @@ export const LoginPage: React.FC = () => {
       setError('Please enter your email and password');
       return;
     }
+    if (!turnstile.canSubmit) {
+      setError(TURNSTILE_REQUIRED_ERROR);
+      return;
+    }
 
     setLoading(true);
     try {
       const res = await api.auth.login({
         email: email.trim().toLowerCase(),
         password,
+        ...turnstile.tokenPayload,
       });
 
       if (res.requires_2fa && res.pending_token) {
@@ -50,6 +57,7 @@ export const LoginPage: React.FC = () => {
         setShowSignupPrompt(true);
       }
       setError(err.message || 'Invalid email or password. Please try again.');
+      turnstile.reset();
     } finally {
       setLoading(false);
     }
@@ -117,11 +125,21 @@ export const LoginPage: React.FC = () => {
             </Link>
           </div>
 
+          <TurnstileWidget
+            onToken={(tok) => {
+              turnstile.setToken(tok);
+              if (tok) setError(clearTurnstileError);
+            }}
+            onError={() => setError(TURNSTILE_LOAD_ERROR)}
+            resetSignal={turnstile.resetSignal}
+          />
+
           <Button
             type="submit"
             variant="primary"
             size="lg"
             isLoading={loading}
+            disabled={!turnstile.canSubmit}
             className="w-full mt-1 min-h-[44px]"
           >
             Log in

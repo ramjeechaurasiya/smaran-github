@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, User, Phone, ShieldCheck, KeyRound, AlertCircle, CheckCircle2, RefreshCw, Calendar } from 'lucide-react';
 import { api } from '../../lib/api.js';
+import { TurnstileWidget, TURNSTILE_LOAD_ERROR, TURNSTILE_REQUIRED_ERROR, clearTurnstileError, useTurnstile } from '../auth/TurnstileWidget.js';
 import { getStudentTypeLabel } from '@smaran/shared';
 
 interface AccountInfo {
@@ -24,6 +25,7 @@ export const AccountEmailView: React.FC = () => {
   const [resetSent, setResetSent] = useState(false);
   const [resetLoading, setResetLoading] = useState(false);
   const [resetError, setResetError] = useState<string | null>(null);
+  const turnstile = useTurnstile();
 
   const loadAccountInfo = async () => {
     try {
@@ -66,14 +68,22 @@ export const AccountEmailView: React.FC = () => {
 
   const handleSendPasswordReset = async () => {
     if (!info?.email) return;
+    if (!turnstile.canSubmit) {
+      setResetError(TURNSTILE_REQUIRED_ERROR);
+      return;
+    }
     try {
       setResetLoading(true);
       setResetError(null);
-      await api.auth.forgotPassword({ email: info.email });
+      await api.auth.forgotPassword({
+        email: info.email,
+        ...turnstile.tokenPayload,
+      });
       setResetSent(true);
     } catch (err: any) {
       setResetError(err.message || 'Failed to send password reset link. Please try again.');
     } finally {
+      turnstile.reset();
       setResetLoading(false);
     }
   };
@@ -211,25 +221,39 @@ export const AccountEmailView: React.FC = () => {
             </span>
           </div>
         ) : (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FAF5F7] dark:bg-[#2E2325] border border-[#E8DDE0] dark:border-[#4A383C]">
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold text-[var(--primitive-ink)] dark:text-white">
-                Change your password
-              </span>
-              <span className="text-xs text-[var(--primitive-text-secondary-light)] dark:text-[var(--primitive-text-secondary-dark)]">
-                We'll email a secure one-time link to update your login password.
-              </span>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FAF5F7] dark:bg-[#2E2325] border border-[#E8DDE0] dark:border-[#4A383C]">
+              <div className="flex flex-col">
+                <span className="text-sm font-semibold text-[var(--primitive-ink)] dark:text-white">
+                  Change your password
+                </span>
+                <span className="text-xs text-[var(--primitive-text-secondary-light)] dark:text-[var(--primitive-text-secondary-dark)]">
+                  We'll email a secure one-time link to update your login password.
+                </span>
+              </div>
+              <button
+                type="button"
+                id="btn-request-password-reset"
+                data-testid="btn-request-password-reset"
+                disabled={resetLoading || !turnstile.canSubmit}
+                onClick={handleSendPasswordReset}
+                className="px-4 py-2.5 min-h-[44px] min-w-[44px] rounded-xl text-xs font-bold bg-[#7B3F57] dark:bg-[#FFB7C5] text-white dark:text-[#171214] hover:opacity-90 transition-opacity disabled:opacity-50 self-start sm:self-auto cursor-pointer"
+              >
+                {resetLoading ? 'Sending...' : 'Send reset link'}
+              </button>
             </div>
-            <button
-              type="button"
-              id="btn-request-password-reset"
-              data-testid="btn-request-password-reset"
-              disabled={resetLoading}
-              onClick={handleSendPasswordReset}
-              className="px-4 py-2.5 min-h-[44px] min-w-[44px] rounded-xl text-xs font-bold bg-[#7B3F57] dark:bg-[#FFB7C5] text-white dark:text-[#171214] hover:opacity-90 transition-opacity disabled:opacity-50 self-start sm:self-auto cursor-pointer"
-            >
-              {resetLoading ? 'Sending...' : 'Send reset link'}
-            </button>
+            {turnstile.enabled && (
+              <div className="flex justify-start">
+                <TurnstileWidget
+                  onToken={(tok) => {
+                    turnstile.setToken(tok);
+                    if (tok) setResetError(clearTurnstileError);
+                  }}
+                  onError={() => setResetError(TURNSTILE_LOAD_ERROR)}
+                  resetSignal={turnstile.resetSignal}
+                />
+              </div>
+            )}
           </div>
         )}
 

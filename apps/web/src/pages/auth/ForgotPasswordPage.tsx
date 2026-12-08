@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MailCheck } from 'lucide-react';
 import { AuthLayout } from '../../components/auth/AuthLayout.js';
+import { TurnstileWidget, TURNSTILE_LOAD_ERROR, TURNSTILE_REQUIRED_ERROR, clearTurnstileError, useTurnstile } from '../../components/auth/TurnstileWidget.js';
 import { Input, Button } from '../../components/ui/index.js';
 import { api } from '../../lib/api.js';
 
@@ -10,6 +11,7 @@ export const ForgotPasswordPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const turnstile = useTurnstile();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,15 +19,23 @@ export const ForgotPasswordPage: React.FC = () => {
       setError('Please enter your email address');
       return;
     }
+    if (!turnstile.canSubmit) {
+      setError(TURNSTILE_REQUIRED_ERROR);
+      return;
+    }
 
     setError(null);
     setLoading(true);
 
     try {
-      const res = await api.auth.forgotPassword({ email: email.trim().toLowerCase() });
+      const res = await api.auth.forgotPassword({
+        email: email.trim().toLowerCase(),
+        ...turnstile.tokenPayload,
+      });
       setSubmittedMessage(res.message);
     } catch (err: any) {
       setError(err.message || 'Something went wrong. Please try again.');
+      turnstile.reset();
     } finally {
       setLoading(false);
     }
@@ -82,11 +92,21 @@ export const ForgotPasswordPage: React.FC = () => {
               </p>
             </div>
 
+            <TurnstileWidget
+              onToken={(tok) => {
+                turnstile.setToken(tok);
+                if (tok) setError(clearTurnstileError);
+              }}
+              onError={() => setError(TURNSTILE_LOAD_ERROR)}
+              resetSignal={turnstile.resetSignal}
+            />
+
             <Button
               type="submit"
               variant="primary"
               size="lg"
               isLoading={loading}
+              disabled={!turnstile.canSubmit}
               className="w-full mt-2"
             >
               {loading ? 'Sending link…' : 'Send link'}

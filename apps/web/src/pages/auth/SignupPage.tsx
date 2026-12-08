@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Lock, Info, AlertTriangle } from 'lucide-react';
 import { AuthLayout } from '../../components/auth/AuthLayout.js';
 import { GoogleButton } from '../../components/auth/GoogleButton.js';
+import { TurnstileWidget, TURNSTILE_LOAD_ERROR, TURNSTILE_REQUIRED_ERROR, clearTurnstileError, useTurnstile } from '../../components/auth/TurnstileWidget.js';
 import { Input, PasswordInput, Button, Checkbox } from '../../components/ui/index.js';
 import { api } from '../../lib/api.js';
 
@@ -24,6 +25,7 @@ export const SignupPage: React.FC = () => {
 
   const [capacityError, setCapacityError] = useState<string | null>(null);
   const [isGoogleEnabled, setIsGoogleEnabled] = useState(false);
+  const turnstile = useTurnstile();
 
   React.useEffect(() => {
     api.auth.checkCapacity().then((res) => {
@@ -83,6 +85,10 @@ export const SignupPage: React.FC = () => {
       setGeneralError('Please accept the Terms and Privacy Policy');
       return;
     }
+    if (!turnstile.canSubmit) {
+      setGeneralError(TURNSTILE_REQUIRED_ERROR);
+      return;
+    }
 
     setLoading(true);
     try {
@@ -91,6 +97,7 @@ export const SignupPage: React.FC = () => {
         email: email.trim().toLowerCase(),
         password,
         phone: phone.trim() || undefined,
+        ...turnstile.tokenPayload,
       });
       try {
         Object.keys(sessionStorage).forEach((k) => {
@@ -116,6 +123,7 @@ export const SignupPage: React.FC = () => {
       } else {
         setGeneralError(msg);
       }
+      turnstile.reset();
     } finally {
       setLoading(false);
     }
@@ -388,6 +396,15 @@ export const SignupPage: React.FC = () => {
             </div>
           </div>
 
+          <TurnstileWidget
+            onToken={(tok) => {
+              turnstile.setToken(tok);
+              if (tok) setGeneralError(clearTurnstileError);
+            }}
+            onError={() => setGeneralError(TURNSTILE_LOAD_ERROR)}
+            resetSignal={turnstile.resetSignal}
+          />
+
           {/* General/Server error positioned near submit button, never at top */}
           {generalError && (
             <div
@@ -404,7 +421,7 @@ export const SignupPage: React.FC = () => {
             variant="primary"
             size="lg"
             isLoading={loading}
-            disabled={loading || !!capacityError}
+            disabled={loading || !!capacityError || !turnstile.canSubmit}
             className="w-full mt-1 min-h-[44px]"
           >
             {capacityError ? 'Registration full' : (loading ? 'Creating account…' : 'Create account')}
