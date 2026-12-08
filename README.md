@@ -1,118 +1,93 @@
-Smaran (स्मरण)
+# Smaran
 
-A study and revision companion for Indian exam students. JEE, NEET, CBSE / ICSE / UP Board, SSC and Banking.
+A study companion web app for Indian students preparing for school boards and competitive exams. Students organise their syllabus, capture notes (typed or from PDFs), plan their days, revise on a schedule, and get help from an AI assistant. A separate admin app manages the syllabus catalog and users.
 
-Smaran (Hindi for remembrance) started from a simple problem I kept noticing: students already have their own notes, but most study apps ignore them and hand out generic answers. Smaran works the other way round. A student uploads their own notebook pages, and the app turns them into things you can actually revise from, then brings the weak spots back at the right time.
+**Live demo:** https://smaran-web-6og2.onrender.com
 
-Why I built it
-Revision is where most students lose marks, not first-time learning.
-A generic chatbot does not know what your teacher covered or what you got wrong.
-Spaced revision works, but nobody sets it up by hand.
+> The demo runs on free hosting. The server sleeps after ~15 minutes of inactivity, so the first request can take up to ~50 seconds. Uploaded note files are not guaranteed to persist between restarts. Signups are capped, so new accounts may be unavailable.
 
-So the idea is one loop: notes -> study material -> practice -> mistakes -> spaced revision -> back to notes.
+## Features
 
-What it does
-1. Study packs from your own notes
+**Student app**
+- Email OTP signup, password login, Google sign-in option, password reset by email link
+- Optional two-factor authentication (authenticator app / TOTP)
+- Onboarding to pick exam, class and subjects from a syllabus catalog
+- Notes: typed notes and PDF upload with OCR
+- AI chat and study help powered by Google Gemini
+- Planner, daily "Today" view and study timer
+- Revision scheduling, recall practice and a mistakes log
+- Progress tracking, reports and a leaderboard
+- Reminders and notifications
 
-Upload a page (photo or PDF). The text is read with OCR and turned into:
+**Admin app**
+- Admin login with mandatory two-factor authentication
+- Syllabus Manager: browse the exam, class, stream, subject and chapter tree; edit titles and mark chapters verified
+- User management, feature usage overview, "who is studying what"
+- Email template management
 
-a mind map
-a flowchart for processes
-a formula sheet
-a cheat sheet
-flashcards
-a quiz
+## Tech stack
 
-Every line of the note is tracked as a small unit. If a line does not fit any card, it is kept in a remainder section, so nothing in the student's notes is silently dropped.
+| Layer | Technology |
+|---|---|
+| Frontend (student and admin) | React, Vite, TypeScript |
+| Backend | Node.js, Express (ESM), TypeScript |
+| Database | PostgreSQL (41 SQL migrations) |
+| Shared code | `packages/shared` (types and constants), npm workspaces monorepo |
+| AI / OCR | Google Gemini API |
+| Email | SMTP (Brevo) |
+| Bot protection | Cloudflare Turnstile |
+| Hosting | Render (API web service and two static sites), Neon PostgreSQL |
 
-2. AI tutor with three modes
-From my notes: answers grounded in the student's own notes, with the source shown.
-Explain simply: plain explanation in English, Hindi or Hinglish, with a quick comprehension check.
-Numerical help ladder: hint first, then strategy, then steps, then the full solution, so the student is not handed the answer straight away.
-3. The learning loop
-Wrong answers go into a Mistake Notebook, tagged by type (concept, calculation, silly mistake).
-Mistakes feed Quick Recall, a Leitner-box spaced repetition review. Cards you get right move to a box with a longer gap, cards you get wrong go back to the start.
-A daily plan and a close the day card tie the loop to what the student actually studied.
-4. Habits and motivation
+## Security notes
 
-Focus timer (Pomodoro, countdown, stopwatch) with calm alarm sounds, streak and XP, an activity heatmap, a weekly report, reminders, and an opt-in nickname leaderboard (nobody is on it unless they choose to be).
+- Passwords are hashed with a server-side pepper
+- Cookie sessions with CSRF protection
+- Rate limiting on authentication routes
+- Cloudflare Turnstile on signup, login and password reset
+- Admin accounts require two-factor authentication
 
-5. Exam-aware
+## Repository layout
 
-The student picks an active exam (for example JEE or NEET). Home, mistakes, progress and reports follow that exam, and switching exams updates every screen without a reload. Older accounts with no exam set are treated as JEE.
+```
+apps/
+  web/      Student web app (React + Vite)
+  admin/    Admin web app (React + Vite)
+  api/      Express API, SQL migrations, CLI tools
+packages/
+  shared/   Types and constants shared by all apps
+docs/       Architecture notes
+scripts/    Utility and test scripts
+```
 
-6. Admin app
+## Running locally
 
-A separate app with mandatory two-factor authentication (TOTP). Admins can manage accounts (disable, enable, delete), edit the syllabus, and see usage analytics. They can only see counts and account metadata, never a student's notes, chats or answers.
+Requirements: Node.js, npm and a PostgreSQL database.
 
-Tech stack
-Layer	Choice
-Student and admin apps	React 18, Vite, TypeScript, Tailwind CSS
-API	Node.js, Express, TypeScript
-Database	PostgreSQL 16 (41 SQL migrations)
-AI	Google Gemini (gemini-3.5-flash-lite)
-Repo layout	npm workspaces monorepo
-apps/web          student app
-apps/admin        admin app
-apps/api          REST API
-packages/shared   types and constants used by all three
-Running it locally
-
-You need Node.js 20+, Docker, and your own Gemini API key from Google AI Studio.
-
-bash
-git clone https://github.com/ramjeechaurasiya/smaran-github.git
-cd smaran-github
+```bash
 npm install
-
-cp .env.example .env          # then fill in your own values
-docker compose up -d          # PostgreSQL and Mailpit (a local test inbox for OTP emails)
-
+cp .env.example .env        # then fill in the values
 npm run db:migrate --workspace=apps/api
+```
 
-npm run dev --workspace=apps/api       # API
-npm run dev --workspace=apps/web       # student app
-npm run dev --workspace=apps/admin     # admin app
+Then start the API and the apps from their workspaces (see the `scripts` section of each `package.json`). In development the web app proxies `/api` to `http://localhost:4000`.
 
-To create an admin account: npm run admin:create --workspace=apps/api.
+Never commit your `.env` file. Production requires a real database URL, a Gemini API key and a Turnstile secret (see `.env.example` for all variables).
 
-Production builds:
+## Deployment notes
 
-bash
-npm run build --workspace=apps/api
-npm run build --workspace=apps/web
-npm run build --workspace=apps/admin
-npm run check:dist
+- The web and admin apps are static sites. A rewrite rule proxies `/api/*` to the API so cookies stay same-origin.
+- Some hosts block outbound SMTP on common ports. This project uses Brevo on port 2525.
+- The Gemini API rejects requests from some server regions, so the API is hosted in a supported region.
 
-Database backup: node scripts/backup_db.mjs (use --list to see snapshots, --verify to check that pg_dump is available).
+## Status
 
-Decisions I made on purpose
+This is a personal project. It is deployed as a small test instance on free tiers and is not intended for large-scale use as is.
 
-Privacy. Admin analytics hide any count below 5 (shown as <5), so a single student can never be picked out. The user CSV export has no names or emails, and every admin action is written to an audit log.
+<!--
+Add screenshots here once you have them, for example:
 
-Security. The API refuses to start if required settings are missing. It sets security headers and a strict content policy, uses CSRF protection, validates redirects, stores only hashed sessions, and escapes spreadsheet formulas in CSV exports.
-
-Safe database changes. Migrations only add to the schema. They never drop or delete existing data.
-
-AI cost control. There is one AI provider and one central rate limiter (12 requests per minute, 480 per day as a soft cap), so the free quota is shared fairly. Tests use a mock provider, so they never call the real API.
-
-Accessibility. Light and dark themes, readable contrast, 44px touch targets and reduced-motion support.
-
-What is not built yet
-
-I would rather list these than hide them:
-
-A parental consent flow for students under 18 (needs proper legal advice first).
-Google sign-in.
-Daily and weekly revision emails (reminders are in-app only for now).
-Hindi interface and voice questions.
-
-More detail in docs/KNOWN_GAPS.md.
-
-More documentation
-
-Architecture · Features · Operations · Security report · Deploy CSP
-
-How it was built
-
-Built with AI assistance from Claude and Gemini. I designed the product, directed the work and tested it.
+## Screenshots
+![Dashboard](docs/screenshots/dashboard.png)
+![Notes](docs/screenshots/notes.png)
+![Admin syllabus](docs/screenshots/admin-syllabus.png)
+-->
