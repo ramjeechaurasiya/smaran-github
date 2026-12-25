@@ -76,7 +76,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   }, 3000); // 3 seconds threshold for Render cold-start
 
   const controller = new AbortController();
-  const timeoutMs = options.timeoutMs || 15000;
+  const timeoutMs = options.timeoutMs || 60000;
   const timeoutTimer = setTimeout(() => {
     controller.abort();
   }, timeoutMs);
@@ -1876,5 +1876,3 @@ export const api = {
       }),
   },
 };
-
-
