@@ -68,7 +68,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
     const tokenHash = crypto.createHash('sha256').update(sessionToken).digest('hex');
 
     const result = await pool.query(
-      `SELECT s.id as session_id, s.expires_at, s.revoked_at,
+      `SELECT s.id as session_id, s.expires_at, s.revoked_at, s.last_seen_at,
               u.id, u.email, u.role, u.email_verified_at, u.onboarded_at, u.is_disabled,
               p.first_name, p.last_name, p.username, p.exam_type,
               p.avatar_type, p.avatar_value, p.avatar_bg
@@ -116,14 +116,18 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
       return;
     }
 
-    // Rolling 30-day expiry update
-    const newExpiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-    await pool.query(
-      `UPDATE sessions 
-       SET last_seen_at = now(), expires_at = $1 
-       WHERE id = $2`,
-      [newExpiresAt, row.session_id]
-    );
+    // Rolling 30-day expiry update (throttled to at most once every 5 minutes)
+    const SESSION_TOUCH_INTERVAL_MS = 5 * 60 * 1000;
+    const lastSeenMs = row.last_seen_at ? new Date(row.last_seen_at).getTime() : NaN;
+    if (!row.last_seen_at || Number.isNaN(lastSeenMs) || Date.now() - lastSeenMs > SESSION_TOUCH_INTERVAL_MS) {
+      const newExpiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+      await pool.query(
+        `UPDATE sessions 
+         SET last_seen_at = now(), expires_at = $1 
+         WHERE id = $2`,
+        [newExpiresAt, row.session_id]
+      );
+    }
 
     const fullName = [row.first_name, row.last_name].filter(Boolean).join(' ') || undefined;
 

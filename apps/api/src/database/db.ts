@@ -17,8 +17,8 @@ export const pool = new Pool({
   ssl: process.env.DATABASE_URL?.includes('sslmode=require')
     ? { rejectUnauthorized: false }
     : undefined,
-  max: 50,
-  idleTimeoutMillis: 30000,
+  max: 10,
+  idleTimeoutMillis: 300000,
 });
 
 pool.on('error', (err) => {
